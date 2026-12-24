@@ -2,13 +2,13 @@
  * Cek Bawaan — Main Interactive Application Controller
  */
 
-import { calculateDuties } from './calculator.js';
-import { COPY } from './i18n.js';
+import { calculateDuties } from './calculator.js?v=20261224-2';
+import { COPY } from './i18n.js?v=20261224-2';
 import {
   loadRulesData,
   saveEndpoint,
   clearCachedRules,
-} from './data-loader.js';
+} from './data-loader.js?v=20261224-2';
 import {
   formatIdr,
   formatUsd,
@@ -16,7 +16,7 @@ import {
   buildTextSummary,
   decodeStateFromQuery,
   downloadSummaryImage,
-} from './share.js';
+} from './share.js?v=20261224-2';
 import {
   MIN_QUERY_LENGTH,
   UNMATCHED_LOG_KEY,
@@ -25,7 +25,7 @@ import {
   findLartasForHsCode,
   logUnmatchedKeyword,
   getUnmatchedKeywords,
-} from './hs-search.js';
+} from './hs-search.js?v=20261224-2';
 
 const state = {
   lang: 'id',
@@ -69,6 +69,7 @@ function showToast(msg) {
 }
 
 function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -663,9 +664,9 @@ async function ensureHsDataLoaded(forceRetry = false) {
 
   try {
     const [hsRes, synRes, lartasRes] = await Promise.all([
-      fetch('./data/hs-code.json'),
-      fetch('./data/synonyms.json'),
-      fetch('./data/lartas.json'),
+      fetch('./data/hs-code.json?v=20261224-2'),
+      fetch('./data/synonyms.json?v=20261224-2'),
+      fetch('./data/lartas.json?v=20261224-2'),
     ]);
     if (!hsRes.ok || !synRes.ok || !lartasRes.ok) {
       throw new Error('HTTP error loading HS/Lartas dataset');
