@@ -1,0 +1,30 @@
+{
+  "name": "Cek Bawaan — Estimasi Pungutan Barang Bawaan",
+  "short_name": "Cek Bawaan",
+  "description": "Kalkulator estimasi bea masuk, PPN, PPh impor, batas cukai, pengingat IMEI, dan pengecek Lartas barang bawaan penumpang ke Indonesia (PMK 34/2025).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#15222E",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

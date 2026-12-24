@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3448"/>
+      <stop offset="100%" stop-color="#111C27"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app tile -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="8" y="8" width="496" height="496" rx="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="6"/>
+
+  <!-- Suitcase handle -->
+  <path d="M188 168 V130 C188 110 204 94 224 94 H288 C308 94 324 110 324 130 V168"
+        fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Suitcase body -->
+  <rect x="108" y="168" width="296" height="226" rx="44"
+        fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="round"/>
+
+  <!-- Subtle luggage ribs -->
+  <line x1="184" y1="216" x2="184" y2="346" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="16" stroke-linecap="round"/>
+  <line x1="256" y1="216" x2="256" y2="346" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="16" stroke-linecap="round"/>
+  <line x1="328" y1="216" x2="328" y2="346" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Emerald verified badge in bottom-right -->
+  <circle cx="372" cy="364" r="96" fill="#13202C"/>
+  <circle cx="372" cy="364" r="76" fill="url(#badge)"/>
+  <path d="M336 364 L361 389 L410 338"
+        fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
