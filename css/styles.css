@@ -1697,9 +1697,17 @@ a:hover {
 
 .hs-detail-code-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 12px;
+}
+
+.hs-detail-code-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
 }
 
 .hs-detail-code {
@@ -1708,6 +1716,34 @@ a:hover {
   font-weight: 800;
   color: var(--ink-primary);
   letter-spacing: -0.01em;
+}
+
+.btn-copy-hs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-copy-hs:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.btn-copy-hs.is-copied {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-ink);
 }
 
 .hs-detail-raw {

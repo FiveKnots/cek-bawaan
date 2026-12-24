@@ -2,13 +2,13 @@
  * Cek Bawaan — Main Interactive Application Controller
  */
 
-import { calculateDuties } from './calculator.js?v=20261224-3';
-import { COPY } from './i18n.js?v=20261224-3';
+import { calculateDuties } from './calculator.js?v=20261224-4';
+import { COPY } from './i18n.js?v=20261224-4';
 import {
   loadRulesData,
   saveEndpoint,
   clearCachedRules,
-} from './data-loader.js?v=20261224-3';
+} from './data-loader.js?v=20261224-4';
 import {
   formatIdr,
   formatUsd,
@@ -16,7 +16,7 @@ import {
   buildTextSummary,
   decodeStateFromQuery,
   downloadSummaryImage,
-} from './share.js?v=20261224-3';
+} from './share.js?v=20261224-4';
 import {
   MIN_QUERY_LENGTH,
   UNMATCHED_LOG_KEY,
@@ -25,7 +25,7 @@ import {
   findLartasForHsCode,
   logUnmatchedKeyword,
   getUnmatchedKeywords,
-} from './hs-search.js?v=20261224-3';
+} from './hs-search.js?v=20261224-4';
 
 const state = {
   lang: 'id',
@@ -664,9 +664,9 @@ async function ensureHsDataLoaded(forceRetry = false) {
 
   try {
     const [hsRes, synRes, lartasRes] = await Promise.all([
-      fetch('./data/hs-code.json?v=20261224-3'),
-      fetch('./data/synonyms.json?v=20261224-3'),
-      fetch('./data/lartas.json?v=20261224-3'),
+      fetch('./data/hs-code.json?v=20261224-4'),
+      fetch('./data/synonyms.json?v=20261224-4'),
+      fetch('./data/lartas.json?v=20261224-4'),
     ]);
     if (!hsRes.ok || !synRes.ok || !lartasRes.ok) {
       throw new Error('HTTP error loading HS/Lartas dataset');
@@ -867,6 +867,9 @@ function renderHsDetail(selected) {
     `;
   }
 
+  const copyIconSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+  const checkIconSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
   const card = $('hs-detail-card');
   card.innerHTML = `
     <div class="hs-detail-header">
@@ -875,7 +878,13 @@ function renderHsDetail(selected) {
         <button type="button" class="btn btn-ghost btn-sm" id="hs-back-btn">${escapeHtml(c.lartas.backToOptions)}</button>
       </div>
       <div class="hs-detail-code-row">
-        <span class="hs-detail-code">${escapeHtml(entry.formattedCode)}</span>
+        <div class="hs-detail-code-group">
+          <span class="hs-detail-code">${escapeHtml(entry.formattedCode)}</span>
+          <button type="button" class="btn-copy-hs" id="hs-copy-btn" aria-label="${escapeHtml(c.lartas.copyHsBtn)} ${escapeHtml(entry.code)}">
+            ${copyIconSvg}
+            <span>${escapeHtml(c.lartas.copyHsBtn)}</span>
+          </button>
+        </div>
         <span class="hs-detail-raw">${escapeHtml(c.lartas.hsCodeLabel)}: ${escapeHtml(entry.code)}</span>
       </div>
       ${selected.everydayName ? `<div style="font-size:13.5px;font-weight:700;color:var(--accent-ink);">${escapeHtml(selected.everydayName)}</div>` : ''}
@@ -891,11 +900,64 @@ function renderHsDetail(selected) {
     ${lartasBlockHtml}
 
     <div class="hs-detail-actions">
-      <a class="btn btn-dark" href="https://www.insw.go.id/intr" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-dark" id="hs-open-insw-btn" href="https://www.insw.go.id/intr" target="_blank" rel="noopener noreferrer">
         ${escapeHtml(c.lartas.inswBtn)}
       </a>
     </div>
+    <p class="field-hint" style="margin-top:-6px;">${escapeHtml(c.lartas.inswAutoCopyHint)}</p>
   `;
+
+  const copyHsCode = async () => {
+    const rawCode = entry.code;
+    try {
+      await navigator.clipboard.writeText(rawCode);
+      return true;
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = rawCode;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+  };
+
+  const copyBtn = $('hs-copy-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const ok = await copyHsCode();
+      if (ok) {
+        copyBtn.classList.add('is-copied');
+        copyBtn.innerHTML = `${checkIconSvg}<span>${escapeHtml(c.lartas.hsCopiedBtn)}</span>`;
+        showToast(c.lartas.hsCopiedToast(entry.code));
+        setTimeout(() => {
+          if (copyBtn.isConnected) {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.innerHTML = `${copyIconSvg}<span>${escapeHtml(c.lartas.copyHsBtn)}</span>`;
+          }
+        }, 2000);
+      } else {
+        window.prompt(c.lartas.copyHsBtn, entry.code);
+      }
+    });
+  }
+
+  const openInswBtn = $('hs-open-insw-btn');
+  if (openInswBtn) {
+    openInswBtn.addEventListener('click', () => {
+      copyHsCode().then((ok) => {
+        if (ok) showToast(c.lartas.hsCopiedToast(entry.code));
+      });
+    });
+  }
 
   const backBtn = $('hs-back-btn');
   if (backBtn) {
