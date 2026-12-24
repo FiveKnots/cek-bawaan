@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Bawaan — Estimasi Pungutan Barang Bawaan Luar Negeri</title>
+  <meta name="description" content="Kalkulator estimasi bea masuk, PPN, PPh impor, batas cukai, pengingat IMEI, dan pengecek Lartas barang bawaan penumpang dari luar negeri ke Indonesia (PMK 34/2025).">
+  <meta name="theme-color" content="#15222E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315222E'/%3E%3Crect x='7' y='11' width='18' height='14' rx='3' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3Cpath d='M12 11V9a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3Cpath d='M12.5 18l2.5 2.5 4.5-4.5' fill='none' stroke='%236EE7B7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Original independent luggage-tag mark (no government agency logos per PRD) -->
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="7" width="16" height="14" rx="3"></rect>
+            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path>
+            <path d="M9 14l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" id="brand-title">Cek Bawaan</span>
+          <span class="brand-sub" id="brand-sub">ESTIMASI · PMK 34/2025</span>
+        </div>
+      </div>
+
+      <div class="lang-toggle" role="group" aria-label="Pilih bahasa / Language">
+        <button type="button" class="lang-btn" id="lang-id" data-lang="id" aria-pressed="true">ID</button>
+        <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <nav class="nav-wrap" role="tablist" aria-label="Menu utama">
+      <button type="button" class="nav-tab" role="tab" id="tab-calculator" data-tab="calculator" aria-selected="true" aria-controls="panel-calculator">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg>
+        <span data-i18n="tabs.calculator">Kalkulator</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" id="tab-lartas" data-tab="lartas" aria-selected="false" aria-controls="panel-lartas">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span data-i18n="tabs.lartas">Cek Lartas</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" id="tab-rules" data-tab="rules" aria-selected="false" aria-controls="panel-rules">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span data-i18n="tabs.rules">Aturan & Kurs</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-intro">
+      <h1 id="hero-heading">Estimasi pungutan barang bawaan luar negeri sebelum belanja atau mendarat.</h1>
+      <div class="hero-meta-row">
+        <span class="kurs-chip" id="header-kurs-chip">KMK · USD = Rp 18.430</span>
+        <span id="independent-note">Alat bantu independen. Tidak terafiliasi resmi dengan DJBC / Kemenkeu.</span>
+      </div>
+    </section>
+
+    <!-- TAB 1: CALCULATOR -->
+    <section id="panel-calculator" class="tab-panel" role="tabpanel" aria-labelledby="tab-calculator">
+      <div class="calc-grid">
+        <!-- Left column: Inputs -->
+        <div class="stack">
+          <!-- Step 1: Profile & Purpose -->
+          <section class="card" aria-labelledby="step1-title">
+            <div class="section-head">
+              <h2 class="section-title" id="step1-title">1. Profil Penumpang & Tujuan Barang</h2>
+              <p class="section-sub" id="step1-sub"></p>
+            </div>
+
+            <div class="profile-grid" id="passenger-profiles" role="group" aria-label="Jenis penumpang"></div>
+
+            <span class="field-label" id="purpose-label">Tujuan utama barang bawaan</span>
+            <div class="segmented-grid" role="group" aria-label="Tujuan barang">
+              <button type="button" class="choice-card" id="purpose-personal" data-purpose="personal" aria-pressed="true">
+                <span class="choice-title" id="purpose-personal-title">Keperluan Pribadi</span>
+                <span class="choice-desc" id="purpose-personal-hint"></span>
+              </button>
+              <button type="button" class="choice-card" id="purpose-nonpersonal" data-purpose="non_personal" aria-pressed="false">
+                <span class="choice-title" id="purpose-nonpersonal-title">Titipan (Jastip) / Jualan</span>
+                <span class="choice-desc" id="purpose-nonpersonal-hint"></span>
+              </button>
+            </div>
+
+            <div class="npwp-box" id="npwp-box" hidden>
+              <span class="field-label" id="npwp-label">Status NPWP</span>
+              <div class="radio-row">
+                <button type="button" class="pill-toggle" id="npwp-yes" aria-pressed="true">Memiliki NPWP (PPh 5%)</button>
+                <button type="button" class="pill-toggle" id="npwp-no" aria-pressed="false">Tanpa NPWP (PPh 10%)</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2: Items List -->
+          <section class="card" aria-labelledby="step2-title">
+            <div class="section-head">
+              <h2 class="section-title" id="step2-title">2. Daftar Barang Bawaan</h2>
+              <p class="section-sub" id="step2-sub"></p>
+            </div>
+
+            <div class="preset-row" id="category-presets" role="group" aria-label="Kategori barang">
+              <button type="button" class="preset-btn" data-cat="general" data-active="true" id="preset-general">Belanja / Oleh-oleh</button>
+              <button type="button" class="preset-btn" data-cat="hkt" data-active="false" id="preset-hkt">HP / Tablet (IMEI)</button>
+              <button type="button" class="preset-btn" data-cat="luxury" data-active="false" id="preset-luxury">Barang Mewah (PPN 12%)</button>
+              <button type="button" class="preset-btn" data-cat="excise" data-active="false" id="preset-excise">Rokok / Vape / Alkohol</button>
+            </div>
+
+            <form class="item-form" id="add-item-form" novalidate>
+              <div class="form-row">
+                <label class="sr-only" for="item-name">Nama barang</label>
+                <input type="text" id="item-name" class="input" maxlength="80" placeholder="Nama barang (opsional, mis. Sepatu, iPhone 17)">
+              </div>
+              <div class="form-row-price">
+                <div>
+                  <label class="sr-only" for="item-currency">Mata uang</label>
+                  <select id="item-currency" class="select mono" aria-label="Mata uang"></select>
+                </div>
+                <div>
+                  <label class="sr-only" for="item-price">Harga satuan</label>
+                  <input type="number" id="item-price" class="input input-mono" min="0" step="any" inputmode="decimal" placeholder="Harga satuan" required>
+                </div>
+                <div>
+                  <label class="sr-only" for="item-qty">Jumlah</label>
+                  <input type="number" id="item-qty" class="input input-mono" min="1" step="1" value="1" inputmode="numeric" aria-label="Jumlah">
+                </div>
+              </div>
+              <div class="check-row" id="item-flags-row">
+                <label class="check-label" id="item-nonpersonal-wrap">
+                  <input type="checkbox" id="item-nonpersonal">
+                  <span id="item-nonpersonal-label">Titipan / jualan (tanpa pembebasan)</span>
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" id="item-luxury">
+                  <span id="item-luxury-label">Barang mewah objek PPnBM (PPN 12% penuh)</span>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary" id="add-item-btn">+ Tambah Barang</button>
+            </form>
+
+            <div class="items-header" id="items-header" hidden>
+              <span class="items-count" id="items-count"></span>
+              <button type="button" class="btn btn-ghost" id="clear-items-btn">Reset</button>
+            </div>
+
+            <ul class="items-list" id="items-list" aria-live="polite"></ul>
+
+            <div class="empty-box" id="empty-items-box">
+              <span id="empty-items-text"></span>
+              <button type="button" class="btn btn-outline btn-sm" id="load-example-btn">Muat Contoh (Belanja USD 700)</button>
+            </div>
+
+            <!-- IMEI Timing selector (auto-appears when HKT device is in cart) -->
+            <div class="imei-strip" id="imei-strip" hidden>
+              <span class="field-label" id="imei-control-title">Waktu Pendaftaran IMEI</span>
+              <div class="radio-row">
+                <button type="button" class="pill-toggle" id="imei-arrival" aria-pressed="true">Saat tiba di bandara</button>
+                <button type="button" class="pill-toggle" id="imei-post" aria-pressed="false">Sudah keluar bandara ≤ 60 hari</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 3: Excise (BKC) & Cash -->
+          <details class="card details-card" id="excise-details">
+            <summary class="details-summary">
+              <div>
+                <h2 class="section-title" id="step3-title">3. Barang Kena Cukai & Uang Tunai (Opsional)</h2>
+                <p class="section-sub" id="step3-sub"></p>
+              </div>
+              <svg class="details-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+
+            <div class="details-body">
+              <div class="excise-field">
+                <label for="excise-alcohol">
+                  <span id="alcohol-label">Minuman Beralkohol / MMEA (liter)</span>
+                  <span class="excise-max" id="alcohol-max-badge">maks 1 L · 21+</span>
+                </label>
+                <input type="number" id="excise-alcohol" class="input input-mono" min="0" step="0.1" inputmode="decimal" placeholder="0">
+                <p class="field-hint" id="alcohol-hint"></p>
+              </div>
+
+              <div>
+                <span class="field-label" id="tobacco-title">Hasil Tembakau & Rokok Elektrik (usia ≥ 18 tahun)</span>
+                <p class="field-hint" id="tobacco-hint" style="margin-top:0;margin-bottom:10px;"></p>
+                <div class="excise-grid" id="tobacco-fields"></div>
+              </div>
+
+              <div class="quota-meter" id="tobacco-quota-meter" hidden>
+                <div class="quota-meter-head">
+                  <span id="quota-meter-label">Kuota tembakau terpakai</span>
+                  <span class="mono" id="quota-meter-pct">0%</span>
+                </div>
+                <div class="quota-bar-track">
+                  <div class="quota-bar-fill" id="quota-bar-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="excise-field">
+                <label for="cash-idr">
+                  <span id="cash-label">Total uang tunai / cek yang dibawa (setara Rp)</span>
+                  <span class="excise-max">≥ Rp 100.000.000</span>
+                </label>
+                <input type="number" id="cash-idr" class="input input-mono" min="0" step="1000000" inputmode="numeric" placeholder="0">
+                <p class="field-hint" id="cash-hint"></p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Right column: Live Result Receipt -->
+        <div class="stack result-column" id="result-section">
+          <section class="card receipt-card" aria-labelledby="result-total-label" aria-live="polite">
+            <div class="receipt-hero">
+              <span class="estimate-stamp" id="estimate-stamp">ESTIMASI · BUKAN PENETAPAN RESMI</span>
+              <div class="receipt-label" id="result-total-label">Perkiraan Total Pungutan</div>
+              <div class="receipt-total" id="result-total-idr">Rp 0</div>
+              <div class="receipt-sub-usd" id="result-total-usd">Setara USD 0.00</div>
+              <div class="channel-banner channel-green" id="channel-banner" hidden>
+                <span class="channel-title" id="channel-title"></span>
+                <span id="channel-hint"></span>
+              </div>
+            </div>
+
+            <div class="receipt-body">
+              <div id="result-empty-state">
+                <strong id="result-empty-title"></strong>
+                <p class="section-sub" id="result-empty-desc" style="margin-top:4px;"></p>
+              </div>
+
+              <div id="result-breakdown-wrap" hidden>
+                <div class="breakdown-list" id="breakdown-list"></div>
+                <p class="bmt-footnote" id="bmt-footnote"></p>
+              </div>
+
+              <div class="alerts-stack" id="alerts-stack"></div>
+
+              <!-- Share actions -->
+              <div id="share-section" hidden>
+                <span class="field-label" id="share-title">Simpan & Bagikan Simulasi</span>
+                <div class="share-bar">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-copy-link">Salin Tautan</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-download-img">Unduh Gambar</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-copy-text">Salin Teks</button>
+                </div>
+              </div>
+
+              <!-- Next Step: All Indonesia -->
+              <div class="declare-box">
+                <h3 id="declare-title">Langkah Berikutnya: Deklarasi Resmi</h3>
+                <p id="declare-desc"></p>
+                <a class="btn btn-dark" id="btn-all-indonesia" href="https://allindonesia.imigrasi.go.id/" target="_blank" rel="noopener noreferrer">
+                  Buka All Indonesia
+                </a>
+                <div class="declare-land">
+                  <span id="declare-land-note"></span>
+                  <a href="https://ecd.beacukai.go.id/" target="_blank" rel="noopener noreferrer" id="ecd-link">e-CD Bea Cukai</a>.
+                </div>
+              </div>
+
+              <!-- Legal Basis & Disclaimer -->
+              <div class="disclaimer-box">
+                <strong id="disclaimer-title">Dasar Hukum & Penafian</strong>
+                <span id="disclaimer-text"></span>
+                <div class="disclaimer-meta" id="disclaimer-meta"></div>
+                <div>
+                  <button type="button" class="btn btn-ghost" id="jump-to-rules" style="padding-left:0;height:auto;">
+                    Lihat Riwayat Perubahan & Kurs →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LARTAS CHECKER -->
+    <section id="panel-lartas" class="tab-panel" role="tabpanel" aria-labelledby="tab-lartas" hidden>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-head">
+          <h2 class="section-title" id="lartas-title">Pengecek Barang Dilarang & Dibatasi (Lartas)</h2>
+          <p class="section-sub" id="lartas-subtitle"></p>
+        </div>
+
+        <div class="search-bar-wrap">
+          <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <label class="sr-only" for="lartas-search">Cari barang</label>
+            <input type="search" id="lartas-search" class="input search-input" placeholder="Ketik nama barang (mis. keju, obat, vape, uang, iphone)...">
+          </div>
+          <div class="filter-row" id="lartas-filters" role="group" aria-label="Filter status Lartas"></div>
+        </div>
+
+        <div class="lartas-grid" id="lartas-results"></div>
+
+        <div class="empty-box" id="lartas-empty" hidden>
+          <span id="lartas-empty-text"></span>
+          <a class="btn btn-outline btn-sm" id="insw-link" href="https://www.insw.go.id/intr" target="_blank" rel="noopener noreferrer">INSW</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RULES, KURS & CHANGELOG -->
+    <section id="panel-rules" class="tab-panel" role="tabpanel" aria-labelledby="tab-rules" hidden>
+      <div class="stack">
+        <section class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="rules-compare-title">Perbandingan Cepat</h2>
+            <p class="section-sub" id="rules-subtitle"></p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="compare-table">
+              <thead>
+                <tr>
+                  <th id="col-comp">Komponen</th>
+                  <th id="col-pers">Barang Pribadi</th>
+                  <th id="col-nonpers">Non-Pribadi (Jastip)</th>
+                </tr>
+              </thead>
+              <tbody id="compare-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="excise-table-title">Batas Pembebasan Cukai</h2>
+            <p class="section-sub" id="excise-table-note"></p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <tbody id="excise-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="kurs-table-title">Tabel Kurs Pajak Kemenkeu (NDPBM)</h2>
+            <p class="section-sub" id="kurs-table-meta"></p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th id="kurs-col-code">Mata Uang</th>
+                  <th class="num" id="kurs-col-unit">Satuan</th>
+                  <th class="num" id="kurs-col-rate">Kurs (IDR)</th>
+                </tr>
+              </thead>
+              <tbody id="kurs-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="legal-list-title">Daftar Dasar Hukum</h2>
+          </div>
+          <ul class="legal-list" id="legal-list"></ul>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="changelog-title">Riwayat Perubahan Data & Aturan</h2>
+          </div>
+          <ul class="changelog-list" id="changelog-list"></ul>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="sheets-title">Pembaruan Data Tanpa Ubah Kode</h2>
+            <p class="section-sub" id="sheets-desc"></p>
+          </div>
+          <div class="sheets-row">
+            <label class="sr-only" for="sheets-endpoint-input">Google Apps Script URL</label>
+            <input type="url" id="sheets-endpoint-input" class="input" placeholder="https://script.google.com/macros/s/.../exec">
+            <button type="button" class="btn btn-primary" id="sheets-save-btn">Simpan & Muat Ulang</button>
+            <button type="button" class="btn btn-outline" id="sheets-reset-btn">Gunakan Data Bawaan</button>
+          </div>
+          <p class="field-hint" id="sheets-status-note" style="margin-top:8px;"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div id="footer-hotline">Bantuan resmi Bea Cukai: Bravo Bea Cukai 1500225</div>
+    <div id="footer-privacy">Tanpa login · Tanpa pengumpulan data pribadi · Semua hitungan diproses lokal di perangkat Anda.</div>
+  </footer>
+
+  <!-- Mobile Sticky Summary Dock -->
+  <div class="mobile-dock" id="mobile-dock">
+    <div>
+      <div class="mobile-dock-label" id="dock-label">Perkiraan Total Pungutan</div>
+      <div class="mobile-dock-val" id="dock-total">Rp 0</div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="dock-jump-btn">Lihat Rincian</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

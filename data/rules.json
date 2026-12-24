@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "1.0",
+  "dataVersion": "2026.12.24",
+  "updatedAt": "2026-12-24",
+  "kurs": {
+    "kmkNumber": "KMK No. 61/MK/EF.2/2026",
+    "validFrom": "2026-12-23",
+    "validTo": "2026-12-29",
+    "sourceName": "Direktorat Jenderal Strategi Ekonomi dan Fiskal (DJSEF) Kemenkeu",
+    "sourceUrl": "https://fiskal.kemenkeu.go.id/peraturan/kmk-kurs-pajak",
+    "currencies": [
+      { "code": "USD", "symbol": "$", "unit": 1, "rateIdr": 18430.00, "nameId": "Dolar Amerika Serikat", "nameEn": "US Dollar" },
+      { "code": "SGD", "symbol": "S$", "unit": 1, "rateIdr": 14163.61, "nameId": "Dolar Singapura", "nameEn": "Singapore Dollar" },
+      { "code": "JPY", "symbol": "¥", "unit": 100, "rateIdr": 11387.84, "nameId": "Yen Jepang", "nameEn": "Japanese Yen" },
+      { "code": "MYR", "symbol": "RM", "unit": 1, "rateIdr": 4408.36, "nameId": "Ringgit Malaysia", "nameEn": "Malaysian Ringgit" },
+      { "code": "EUR", "symbol": "€", "unit": 1, "rateIdr": 19742.31, "nameId": "Euro", "nameEn": "Euro" },
+      { "code": "AUD", "symbol": "A$", "unit": 1, "rateIdr": 11862.64, "nameId": "Dolar Australia", "nameEn": "Australian Dollar" },
+      { "code": "GBP", "symbol": "£", "unit": 1, "rateIdr": 23592.58, "nameId": "Pound Sterling Inggris", "nameEn": "British Pound" },
+      { "code": "KRW", "symbol": "₩", "unit": 1, "rateIdr": 13.74, "nameId": "Won Korea Selatan", "nameEn": "South Korean Won" },
+      { "code": "CNY", "symbol": "¥", "unit": 1, "rateIdr": 2746.63, "nameId": "Yuan China (RMB)", "nameEn": "Chinese Yuan (RMB)" },
+      { "code": "HKD", "symbol": "HK$", "unit": 1, "rateIdr": 2352.27, "nameId": "Dolar Hong Kong", "nameEn": "Hong Kong Dollar" },
+      { "code": "THB", "symbol": "฿", "unit": 1, "rateIdr": 540.51, "nameId": "Baht Thailand", "nameEn": "Thai Baht" },
+      { "code": "SAR", "symbol": "SR", "unit": 1, "rateIdr": 4911.26, "nameId": "Riyal Arab Saudi", "nameEn": "Saudi Riyal" },
+      { "code": "CHF", "symbol": "CHF", "unit": 1, "rateIdr": 21211.01, "nameId": "Franc Swiss", "nameEn": "Swiss Franc" },
+      { "code": "CAD", "symbol": "C$", "unit": 1, "rateIdr": 12761.86, "nameId": "Dolar Kanada", "nameEn": "Canadian Dollar" },
+      { "code": "NZD", "symbol": "NZ$", "unit": 1, "rateIdr": 9852.73, "nameId": "Dolar Selandia Baru", "nameEn": "New Zealand Dollar" },
+      { "code": "PHP", "symbol": "₱", "unit": 1, "rateIdr": 287.39, "nameId": "Peso Filipina", "nameEn": "Philippine Peso" },
+      { "code": "BND", "symbol": "B$", "unit": 1, "rateIdr": 14154.58, "nameId": "Dolar Brunei", "nameEn": "Brunei Dollar" },
+      { "code": "INR", "symbol": "₹", "unit": 1, "rateIdr": 199.93, "nameId": "Rupee India", "nameEn": "Indian Rupee" },
+      { "code": "KWD", "symbol": "KD", "unit": 1, "rateIdr": 58802.84, "nameId": "Dinar Kuwait", "nameEn": "Kuwaiti Dinar" },
+      { "code": "IDR", "symbol": "Rp", "unit": 1, "rateIdr": 1.00, "nameId": "Rupiah Indonesia", "nameEn": "Indonesian Rupiah" }
+    ]
+  },
+  "passengerTypes": [
+    {
+      "id": "general",
+      "exemptionUsd": 500,
+      "fullExemption": false,
+      "verbalDeclarationEligible": false,
+      "labelId": "Penumpang Umum",
+      "labelEn": "General Passenger",
+      "descId": "Wisatawan, pebisnis, pelajar, jemaah umrah, haji furoda, & petugas haji (bebas FOB USD 500).",
+      "descEn": "Tourists, business travelers, students, Umrah & non-quota pilgrims (FOB USD 500 exemption)."
+    },
+    {
+      "id": "hajj_regular",
+      "exemptionUsd": null,
+      "fullExemption": true,
+      "verbalDeclarationEligible": true,
+      "labelId": "Jemaah Haji Reguler",
+      "labelEn": "Regular Hajj Pilgrim",
+      "descId": "Terdaftar di kuota Siskohat: barang pribadi dibebaskan seluruhnya & boleh deklarasi lisan.",
+      "descEn": "Registered in Siskohat quota: personal goods fully exempt & eligible for verbal declaration."
+    },
+    {
+      "id": "hajj_special",
+      "exemptionUsd": 2500,
+      "fullExemption": false,
+      "verbalDeclarationEligible": false,
+      "labelId": "Jemaah Haji Khusus",
+      "labelEn": "Special Hajj Pilgrim",
+      "descId": "Terdaftar di kuota Siskohat: barang pribadi bebas hingga FOB USD 2.500 per kedatangan.",
+      "descEn": "Registered in Siskohat quota: personal goods exempt up to FOB USD 2,500 per arrival."
+    },
+    {
+      "id": "award_winner",
+      "exemptionUsd": null,
+      "fullExemption": true,
+      "verbalDeclarationEligible": false,
+      "labelId": "Hadiah Lomba / Penghargaan (WNI)",
+      "labelEn": "Int'l Competition Award (WNI)",
+      "descId": "WNI pembawa hadiah lomba/penghargaan resmi (bukan kendaraan bermotor, BKC, atau undian/judi).",
+      "descEn": "Indonesian citizen bringing official competition/award prize (excluding vehicles, excise goods, gambling)."
+    }
+  ],
+  "tariffs": {
+    "personal": {
+      "bmRate": 0.10,
+      "ppnStatutoryRate": 0.12,
+      "ppnDppNumeratorNonLuxury": 11,
+      "ppnDppDenominatorNonLuxury": 12,
+      "ppnEffectiveNonLuxury": 0.11,
+      "ppnEffectiveLuxury": 0.12,
+      "pphRate": 0,
+      "bmtExempt": true
+    },
+    "non_personal": {
+      "bmRate": 0.10,
+      "ppnStatutoryRate": 0.12,
+      "ppnDppNumeratorNonLuxury": 11,
+      "ppnDppDenominatorNonLuxury": 12,
+      "ppnEffectiveNonLuxury": 0.11,
+      "ppnEffectiveLuxury": 0.12,
+      "pphRateWithNpwp": 0.05,
+      "pphRateWithoutNpwp": 0.10,
+      "bmtExempt": true
+    }
+  },
+  "rounding": {
+    "bm": "ceil_1000",
+    "ppn": "floor_1",
+    "pphDpp": "floor_1000",
+    "pph": "floor_1"
+  },
+  "excise": {
+    "cashDeclarationThresholdIdr": 100000000,
+    "alcohol": {
+      "id": "alcohol",
+      "max": 1,
+      "unitId": "liter",
+      "unitEn": "liter",
+      "minAge": 21,
+      "labelId": "Minuman Beralkohol (MMEA)",
+      "labelEn": "Alcoholic Beverages (MMEA)"
+    },
+    "tobaccoMinAge": 18,
+    "tobacco": [
+      { "id": "cigarette", "max": 200, "unitId": "batang", "unitEn": "sticks", "labelId": "Sigaret / Rokok", "labelEn": "Cigarettes" },
+      { "id": "cigar", "max": 25, "unitId": "batang", "unitEn": "sticks", "labelId": "Cerutu", "labelEn": "Cigars" },
+      { "id": "sliced_tobacco", "max": 100, "unitId": "gram", "unitEn": "grams", "labelId": "Tembakau Iris", "labelEn": "Sliced Tobacco" },
+      { "id": "hptl", "max": 100, "unitId": "gram", "unitEn": "grams", "labelId": "Hasil Pengolahan Tembakau Lainnya (HPTL)", "labelEn": "Other Tobacco Products (HPTL)" },
+      { "id": "vape_solid_stick", "max": 140, "unitId": "batang", "unitEn": "sticks", "labelId": "Rokok Elektrik Padat (Batang/Stick)", "labelEn": "Solid E-Cigarette (Sticks)" },
+      { "id": "vape_solid_capsule", "max": 40, "unitId": "kapsul", "unitEn": "capsules", "labelId": "Rokok Elektrik Padat (Kapsul)", "labelEn": "Solid E-Cigarette (Capsules)" },
+      { "id": "vape_liquid_open", "max": 30, "unitId": "ml", "unitEn": "ml", "labelId": "Rokok Elektrik Cair Sistem Terbuka (Refill)", "labelEn": "Open-System E-Liquid (Refill)" },
+      { "id": "vape_liquid_closed", "max": 12, "unitId": "ml", "unitEn": "ml", "labelId": "Rokok Elektrik Cair Sistem Tertutup (Pod)", "labelEn": "Closed-System E-Liquid (Pod)" }
+    ]
+  },
+  "imei": {
+    "maxUnitsPerArrival": 2,
+    "postArrivalDeadlineDays": 60,
+    "airportScanDeadlineDays": 5,
+    "registrationFeeIdr": 0,
+    "portalUrl": "https://www.beacukai.go.id/register-imei.html",
+    "infoUrl": "https://www.beacukai.go.id/imei"
+  },
+  "officialLinks": {
+    "allIndonesia": "https://allindonesia.imigrasi.go.id/",
+    "ecd": "https://ecd.beacukai.go.id/",
+    "beacukaiPenumpang": "https://www.beacukai.go.id/barang-penumpang",
+    "beacukaiFaq": "https://www.beacukai.go.id/faq-barang-penumpang",
+    "inswIntr": "https://www.insw.go.id/intr",
+    "kursPajak": "https://fiskal.kemenkeu.go.id/peraturan/kmk-kurs-pajak",
+    "bravoHotline": "1500225"
+  },
+  "legalBasis": [
+    {
+      "code": "PMK No. 34 Tahun 2025",
+      "effectiveDate": "2025-06-06",
+      "titleId": "Perubahan atas PMK 203/PMK.04/2017 tentang Ketentuan Ekspor dan Impor Barang yang Dibawa oleh Penumpang dan Awak Sarana Pengangkut",
+      "titleEn": "Amendment to PMK 203/PMK.04/2017 on Export & Import of Goods Carried by Passengers and Crew",
+      "url": "https://jdih.kemenkeu.go.id/dok/pmk-34-tahun-2025"
+    },
+    {
+      "code": "PMK No. 203/PMK.04/2017",
+      "effectiveDate": "2018-01-01",
+      "titleId": "Ketentuan Ekspor dan Impor Barang yang Dibawa oleh Penumpang dan Awak Sarana Pengangkut",
+      "titleEn": "Regulations on Export and Import of Passenger and Crew Baggage",
+      "url": "https://www.beacukai.go.id/barang-penumpang"
+    },
+    {
+      "code": "PMK No. 82 Tahun 2024 jo. PMK No. 34 Tahun 2026",
+      "effectiveDate": "2024-10-18",
+      "titleId": "Tata Cara Pembebasan Cukai (batas BKC penumpang: MMEA 1L usia 21+, hasil tembakau & rokok elektrik proporsional usia 18+)",
+      "titleEn": "Excise Exemption Procedures (passenger quotas: 1L alcohol age 21+, proportional tobacco & e-cigarettes age 18+)",
+      "url": "https://jdih.kemenkeu.go.id/dok/pmk-82-tahun-2024"
+    },
+    {
+      "code": "PMK No. 131 Tahun 2024",
+      "effectiveDate": "2025-01-01",
+      "titleId": "Perlakuan PPN 12% dengan DPP Nilai Lain 11/12 (efektif 11%) untuk barang non-mewah, dan 12% penuh untuk barang mewah objek PPnBM",
+      "titleEn": "12% VAT with 11/12 Other Tax Base (11% effective) for non-luxury goods, and full 12% for luxury PPnBM goods",
+      "url": "https://www.beacukai.go.id/faq-barang-penumpang"
+    },
+    {
+      "code": "PER-13/BC/2021 jo. PER-7/BC/2023 & Permendag No. 16 Tahun 2025",
+      "effectiveDate": "2025-08-29",
+      "titleId": "Tata Cara Registrasi IMEI Perangkat HKT dan Kebijakan & Pengaturan Impor Terbaru (mencabut Permendag 36/2023 jo. 8/2024)",
+      "titleEn": "IMEI Registration Procedures for HKT Devices and Latest Import Policy (revoking Permendag 36/2023 as amended)",
+      "url": "https://www.beacukai.go.id/imei"
+    },
+    {
+      "code": "UU PPh Pasal 22 ayat (3)",
+      "effectiveDate": "2008-09-23",
+      "titleId": "Tarif PPh Impor 100% lebih tinggi (10% vs 5%) bagi wajib pajak tanpa NPWP atas barang non-pribadi",
+      "titleEn": "100% higher Income Tax rate (10% vs 5%) for non-NPWP holders on non-personal goods",
+      "url": "https://www.beacukai.go.id/faq-barang-penumpang"
+    }
+  ],
+  "lartas": [
+    {
+      "id": "narcotics",
+      "status": "prohibited",
+      "agency": "BNN / Polri / Bea Cukai",
+      "nameId": "Narkotika, Psikotropika, Ganja, & Produk CBD/THC",
+      "nameEn": "Narcotics, Psychotropics, Cannabis, & CBD/THC Products",
+      "keywords": ["narkoba", "narkotika", "ganja", "marijuana", "weed", "cbd", "thc", "ekstasi", "sabu", "obat penenang", "psikotropika", "drugs", "cannabis", "hemp", "gummy", "xanax", "valium", "sleeping pill"],
+      "summaryId": "Dilarang keras dibawa masuk ke Indonesia. Termasuk minyak CBD, permen ganja, atau obat psikotropika tanpa resep dokter resmi & surat keterangan medis yang sah.",
+      "summaryEn": "Strictly prohibited in Indonesia. Includes CBD oil, cannabis edibles, or psychotropic medications without an official prescription and valid medical certificate.",
+      "actionId": "Jangan dibawa. Jika wajib mengonsumsi obat psikotropika untuk medis, bawa resep asli dokter, surat keterangan dokter berbahasa Inggris, dan laporkan di Jalur Merah.",
+      "actionEn": "Do not bring. For essential prescribed psychotropics, carry original prescription, English doctor's letter, and declare at Red Channel."
+    },
+    {
+      "id": "weapons",
+      "status": "prohibited",
+      "agency": "Polri / Kemhan",
+      "nameId": "Senjata Api, Airsoft Gun, Senjata Tajam, Amunisi, & Bahan Peledak",
+      "nameEn": "Firearms, Airsoft Guns, Sharp Weapons, Ammunition, & Explosives",
+      "keywords": ["senjata", "pistol", "senapan", "airsoft", "bb gun", "peluru", "amunisi", "pisau", "pedang", "katana", "keris", "taser", "stun gun", "pepper spray", "semprotan merica", "petasan", "kembang api", "gun", "knife", "sword", "weapon", "explosive", "fireworks"],
+      "summaryId": "Dilarang dibawa tanpa izin khusus dari Kepolisian RI (Polri) dan instansi terkait. Termasuk replika senjata, airsoft, taser, dan semprotan merica.",
+      "summaryEn": "Prohibited without special permit from Indonesian National Police (Polri). Includes replicas, airsoft guns, tasers, and pepper spray.",
+      "actionId": "Tidak boleh dibawa sebagai barang penumpang biasa. Perlu izin resmi impor/pengangkutan dari Polri.",
+      "actionEn": "Not permitted as regular passenger baggage. Requires official import/transport permit from Polri."
+    },
+    {
+      "id": "pornography",
+      "status": "prohibited",
+      "agency": "Bea Cukai / Polri",
+      "nameId": "Pornografi, Mainan Dewasa (Sex Toys), & Konten Terlarang",
+      "nameEn": "Pornography, Adult Toys (Sex Toys), & Prohibited Publications",
+      "keywords": ["pornografi", "porno", "sex toy", "sex toys", "mainan dewasa", "vibrator", "majalah dewasa", "adult", "dvd porno", "bokep", "komik dewasa", "hentai"],
+      "summaryId": "Benda, cetakan, media, maupun alat bantu seksual yang masuk kategori pornografi dilarang masuk berdasarkan UU Pornografi dan ketentuan kepabeanan.",
+      "summaryEn": "Publications, media, or adult items classified under pornography regulations are prohibited from entering Indonesia.",
+      "actionId": "Jangan dibawa masuk; barang akan ditegah/disita petugas saat pemeriksaan.",
+      "actionEn": "Do not bring; items will be seized upon customs inspection."
+    },
+    {
+      "id": "cash_100m",
+      "status": "declare",
+      "agency": "Bank Indonesia / PPATK / Bea Cukai",
+      "nameId": "Uang Tunai & Instrumen Pembayaran ≥ Rp 100 Juta",
+      "nameEn": "Cash & Bearer Negotiable Instruments ≥ IDR 100 Million",
+      "keywords": ["uang", "uang tunai", "cash", "duid", "duit", "valas", "dolar", "dollar", "cek", "giro", "bilyet", "traveller cheque", "100 juta", "currency", "money"],
+      "summaryId": "Membawa uang tunai Rupiah/valuta asing atau cek/instrumen pembayaran lain senilai Rp 100.000.000 atau lebih WAJIB dilaporkan. Khusus uang tunai Rupiah ≥ Rp 100 juta juga memerlukan izin Bank Indonesia.",
+      "summaryEn": "Carrying cash (IDR or foreign currency) or negotiable instruments worth IDR 100 million or more MUST be declared. IDR cash ≥ 100M also requires Bank Indonesia approval.",
+      "actionId": "Laporkan di All Indonesia / e-CD dan masuk Jalur Merah. Tidak dikenakan pajak, namun kelalaian melapor dikenai denda administrasi 10% (maks Rp 300 juta).",
+      "actionEn": "Declare via All Indonesia / e-CD and use the Red Channel. Not taxed, but failure to declare incurs a 10% fine (up to IDR 300M)."
+    },
+    {
+      "id": "medicine_supplements",
+      "status": "restricted",
+      "agency": "BPOM",
+      "nameId": "Obat-obatan, Vitamin, Suplemen, & Obat Tradisional",
+      "nameEn": "Medicines, Vitamins, Supplements, & Traditional Herbs",
+      "keywords": ["obat", "vitamin", "suplemen", "pil", "kapsul", "sirup", "obat flu", "panadol", "antibiotik", "herbal", "jamu", "obat cina", "medicine", "supplement", "pharmacy", "prescription", "drug", "skincare", "kosmetik", "makeup", "parfum", "perfume"],
+      "summaryId": "Obat/suplemen/kosmetik untuk keperluan pribadi dalam jumlah wajar diperbolehkan. Obat resep wajib disertai resep dokter. Jumlah besar atau tujuan jastip/jualan wajib izin edar/SAS BPOM.",
+      "summaryEn": "Reasonable quantities for personal use are allowed. Prescription drugs require a doctor's prescription. Large quantities or commercial/jastip items require BPOM approval.",
+      "actionId": "Bawa dalam kemasan asli secukupnya untuk konsumsi pribadi. Simpan resep dokter untuk obat keras/resep, dan laporkan jika ragu.",
+      "actionEn": "Keep in original packaging in reasonable personal amounts. Carry doctor's prescriptions for prescription meds."
+    },
+    {
+      "id": "meat_dairy_animal",
+      "status": "restricted",
+      "agency": "Badan Karantina Indonesia (Barantin)",
+      "nameId": "Daging, Dendeng, Sosis, Susu, Keju, Madu, & Produk Hewan",
+      "nameEn": "Meat, Jerky, Sausages, Dairy, Cheese, Honey, & Animal Products",
+      "keywords": ["daging", "dendeng", "bak kwa", "bakkwa", "sosis", "abon", "babi", "sapi", "ayam", "susu", "keju", "mentega", "butter", "madu", "telur", "ikan", "seafood", "udang", "kepiting", "sarang burung", "kulit", "hewan", "kucing", "anjing", "meat", "beef", "pork", "chicken", "cheese", "dairy", "honey", "milk", "pet", "animal"],
+      "summaryId": "Hewan hidup dan produk asal hewan/ikan (termasuk dendeng, bak kwa, daging olahan, susu/keju mentah, sarang burung walet) wajib lapor Karantina dan sebagian besar dilarang dari negara terjangkit wabah (PMK/ASF).",
+      "summaryEn": "Live animals and animal/fish products (including jerky, bak kwa, processed meat, raw dairy) must be declared to Quarantine and may be banned from disease-affected countries.",
+      "actionId": "Wajib centang deklarasi Karantina di All Indonesia dan periksakan ke petugas Barantin. Produk daging tanpa sertifikat kesehatan sering ditahan/dimusnahkan.",
+      "actionEn": "Must declare under Quarantine in All Indonesia and present to Barantin officers. Meat without health certificates is often confiscated/destroyed."
+    },
+    {
+      "id": "plants_fruits_seeds",
+      "status": "restricted",
+      "agency": "Badan Karantina Indonesia (Barantin)",
+      "nameId": "Buah Segar, Sayur, Tanaman, Bibit, Biji, & Produk Tumbuhan",
+      "nameEn": "Fresh Fruits, Vegetables, Plants, Seeds, & Plant Products",
+      "keywords": ["buah", "sayur", "tanaman", "bunga", "bibit", "biji", "benih", "anggrek", "kaktus", "kayu", "beras", "kacang", "kurma", "apel", "stroberi", "anggur", "fruit", "vegetable", "plant", "seed", "flower", "soil", "tanah"],
+      "summaryId": "Buah segar, tanaman hidup, bibit, benih, dan tanah wajib diperiksa Karantina Tumbuhan serta memerlukan Phytosanitary Certificate dari negara asal.",
+      "summaryEn": "Fresh produce, live plants, seeds, and soil require Plant Quarantine inspection and typically a Phytosanitary Certificate from the origin country.",
+      "actionId": "Laporkan di bagian Karantina pada All Indonesia. Kurma/makanan kering kemasan pabrik umumnya lebih mudah lolos dibanding buah segar atau bibit hidup.",
+      "actionEn": "Declare in All Indonesia Quarantine section. Commercially packaged dried items (e.g., dates) pass more easily than fresh produce or live seeds."
+    },
+    {
+      "id": "cites_wildlife",
+      "status": "prohibited",
+      "agency": "KLHK / Barantin",
+      "nameId": "Satwa & Tumbuhan Dilindungi (CITES: Gading, Penyu, Kulit Buaya/Ular, Karang)",
+      "nameEn": "Protected Wildlife & Flora (CITES: Ivory, Turtle Shell, Exotic Leather, Coral)",
+      "keywords": ["gading", "ivory", "penyu", "kura-kura", "buaya", "ular", "piton", "kulit eksotis", "karang", "coral", "cites", "satwa langka", "taring", "tanduk", "crocodile", "python", "exotic leather", "wildlife"],
+      "summaryId": "Satwa/tumbuhan langka serta produk turunannya (tas kulit eksotis CITES, gading, terumbu karang) dilarang tanpa dokumen izin CITES resmi.",
+      "summaryEn": "Endangered species and derived products (CITES exotic leather bags, ivory, coral) are prohibited without official CITES permits.",
+      "actionId": "Pastikan tas/produk kulit eksotis dilengkapi dokumen CITES asli jika ingin dibawa melintas batas negara.",
+      "actionEn": "Ensure exotic leather goods carry genuine CITES permits before international travel."
+    },
+    {
+      "id": "hkt_imei",
+      "status": "declare",
+      "agency": "Bea Cukai / Kemendag / Komdigi",
+      "nameId": "Ponsel (HP), Komputer Genggam, & Tablet Seluler (HKT / IMEI)",
+      "nameEn": "Mobile Phones, Handheld Computers, & Cellular Tablets (IMEI)",
+      "keywords": ["hp", "handphone", "ponsel", "iphone", "samsung", "ipad", "tablet", "imei", "smartphone", "phone", "pixel", "xiaomi", "hkt", "seluler"],
+      "summaryId": "Perangkat HKT yang dibeli di luar negeri dan akan memakai kartu SIM Indonesia wajib registrasi IMEI. Kuota registrasi IMEI penumpang maks 2 unit per kedatangan (gratis biaya pendaftaran, tetap kena BM/PPN jika > USD 500).",
+      "summaryEn": "Foreign-purchased cellular devices using Indonesian SIMs must register IMEI. Max 2 units per arrival (free registration; duty & VAT apply above USD 500).",
+      "actionId": "Daftarkan IMEI di bandara saat kedatangan agar mendapat pembebasan USD 500. Jika daftar di kantor BC setelah keluar bandara (maks 60 hari), pembebasan USD 500 gugur.",
+      "actionEn": "Register IMEI at the airport upon arrival to get the USD 500 exemption. Post-arrival registration at Customs office (up to 60 days) forfeits the USD 500 exemption."
+    },
+    {
+      "id": "excise_tobacco_vape",
+      "status": "restricted",
+      "agency": "Bea Cukai (Cukai)",
+      "nameId": "Rokok, Cerutu, Tembakau, Vape, Pods, & E-Liquid (BKC Hasil Tembakau)",
+      "nameEn": "Cigarettes, Cigars, Tobacco, Vapes, Pods, & E-Liquid (Excise)",
+      "keywords": ["rokok", "sigaret", "cerutu", "tembakau", "vape", "pod", "pods", "liquid", "eliquid", "e-liquid", "iqos", "heets", "terea", "rel", "hptl", "cigarette", "cigar", "tobacco", "ecigarette"],
+      "summaryId": "Khusus penumpang dewasa usia ≥ 18 tahun: maks 200 sigaret / 25 cerutu / 100g tembakau / 140 batang atau 40 kapsul vape padat / 30ml liquid terbuka / 12ml pod tertutup (proporsional jika campur).",
+      "summaryEn": "Adults aged 18+ only: max 200 cigarettes / 25 cigars / 100g tobacco / 140 sticks or 40 capsules solid vape / 30ml open e-liquid / 12ml closed pods (proportional if mixed).",
+      "actionId": "Kelebihan kuota TIDAK BISA ditebus dengan bayar cukai — langsung dimusnahkan petugas! Nilainya juga tetap dihitung dalam batas FOB USD 500.",
+      "actionEn": "Excess quantities CANNOT be redeemed by paying excise — they are immediately destroyed! Their value also counts toward your USD 500 FOB limit."
+    },
+    {
+      "id": "excise_alcohol",
+      "status": "restricted",
+      "agency": "Bea Cukai (Cukai)",
+      "nameId": "Minuman Beralkohol / Miras / Wine / Whisky / Sake (MMEA)",
+      "nameEn": "Alcoholic Beverages / Wine / Spirits / Sake (MMEA)",
+      "keywords": ["alkohol", "miras", "wine", "whisky", "whiskey", "vodka", "gin", "sake", "soju", "bir", "beer", "champagne", "rum", "tequila", "mmea", "liquor", "alcohol", "duty free"],
+      "summaryId": "Khusus penumpang dewasa usia ≥ 21 tahun: pembebasan cukai paling banyak 1 liter per orang per kedatangan (berlaku juga untuk belanjaan Duty Free).",
+      "summaryEn": "Adults aged 21+ only: excise exemption up to 1 liter per person per arrival (includes Duty Free purchases).",
+      "actionId": "Kelebihan di atas 1 liter langsung dimusnahkan oleh Bea Cukai. Jika harga botol melebihi USD 500 (atau total belanja > USD 500), kelebihan nilainya tetap kena BM & PPN.",
+      "actionEn": "Excess over 1 liter is immediately destroyed by Customs. If value exceeds USD 500 (alone or combined), duty & VAT apply to the excess."
+    },
+    {
+      "id": "jastip_commercial",
+      "status": "restricted",
+      "agency": "Kemendag / Bea Cukai / K/L Teknis",
+      "nameId": "Barang Jastip, Titipan, & Dagangan (Non-Pribadi)",
+      "nameEn": "Personal Shopper (Jastip) & Commercial Goods (Non-Personal)",
+      "keywords": ["jastip", "titipan", "jualan", "dagangan", "reseller", "komersial", "borongan", "baju banyak", "sepatu banyak", "tas banyak", "commercial", "resale", "wholesale", "stok"],
+      "summaryId": "Barang non-pribadi tidak mendapat pembebasan USD 500 (PMK 34/2025): dikenakan BM flat 10%, PPN (11% efektif / 12% mewah), PPh 5% (NPWP) atau 10% (tanpa NPWP), serta WAJIB memenuhi aturan Lartas impor (Permendag 16/2025, BPOM, SNI, dll.).",
+      "summaryEn": "Non-personal goods receive NO USD 500 exemption (PMK 34/2025): 10% flat duty, VAT (11% eff. / 12% luxury), 5% Income Tax (NPWP) or 10% (no NPWP), plus MUST comply with import Lartas permits.",
+      "actionId": "Pilih tujuan 'Non-Pribadi / Jastip' di kalkulator dan pastikan komoditas tidak memerlukan izin impor khusus (PI/LS/BPOM) sebelum dibeli.",
+      "actionEn": "Select 'Non-Personal / Jastip' in the calculator and verify whether import permits (PI/LS/BPOM) are required before purchasing."
+    },
+    {
+      "id": "gold_jewelry",
+      "status": "declare",
+      "agency": "Bea Cukai",
+      "nameId": "Emas Batangan, Logam Mulia, & Perhiasan Bernilai Tinggi",
+      "nameEn": "Gold Bullion, Precious Metals, & High-Value Jewelry",
+      "keywords": ["emas", "logam mulia", "perhiasan", "cincin", "kalung", "gelang", "berlian", "jam mewah", "rolex", "gold", "jewelry", "diamond", "bullion", "watch"],
+      "summaryId": "Perhiasan/emas pribadi yang dibeli di luar negeri termasuk objek nilai pabean FOB USD 500 (kecuali Haji Reguler barang pribadi bebas seluruhnya). Perhiasan yang sudah dibawa dari Indonesia sebaiknya dicatat sebelum berangkat (BC 3.4).",
+      "summaryEn": "Foreign-bought gold/jewelry counts toward the USD 500 FOB allowance (Regular Hajj personal goods exempt). Jewelry previously taken from Indonesia should be declared on departure (BC 3.4).",
+      "actionId": "Simpan nota pembelian. Untuk barang mewah objek PPnBM, tarif PPN penuh 12% dapat berlaku.",
+      "actionEn": "Keep purchase receipts. Full 12% VAT may apply to luxury items subject to PPnBM."
+    },
+    {
+      "id": "drone_radio",
+      "status": "restricted",
+      "agency": "Kemenkomdigi (SDPPI) / Bea Cukai",
+      "nameId": "Drone, Walkie-Talkie, & Perangkat Frekuensi Radio",
+      "nameEn": "Drones, Walkie-Talkies, & Radio Frequency Devices",
+      "keywords": ["drone", "dji", "walkie talkie", "ht", "handy talky", "radio", "router", "starlink", "transmitter", "antena"],
+      "summaryId": "Perangkat pemancar/frekuensi radio (termasuk drone tertentu dan perangkat satelit/router) dapat terkena ketentuan sertifikasi pos & telekomunikasi (SDPPI/DJID) jika diimpor permanen atau non-pribadi.",
+      "summaryEn": "Radio/telecom transmitting equipment (certain drones, satellite terminals, routers) may require telecom certification (SDPPI/DJID) for permanent or non-personal import.",
+      "actionId": "Jika membawa drone pribadi dari luar negeri hanya untuk dipakai sementara (turis), deklarasikan sebagai barang impor sementara agar tidak kena bea permanen.",
+      "actionEn": "Tourists bringing a personal drone temporarily should declare it for temporary admission."
+    },
+    {
+      "id": "counterfeit",
+      "status": "prohibited",
+      "agency": "Bea Cukai / DJKI",
+      "nameId": "Barang Bajakan / Palsu (Pelanggaran HKI)",
+      "nameEn": "Counterfeit / Pirated Goods (IP Infringement)",
+      "keywords": ["kw", "palsu", "bajakan", "fake", "replica", "replika", "tas kw", "jam kw", "counterfeit", "pirated", "hki"],
+      "summaryId": "Barang hasil pelanggaran Hak Kekayaan Intelektual (merek/hak cipta) dapat ditangguhkan pengeluarannya atau ditindak, terutama jika dibawa dalam jumlah komersial.",
+      "summaryEn": "Goods infringing Intellectual Property rights (trademarks/copyrights) can be detained or seized, especially in commercial quantities.",
+      "actionId": "Hindari membawa barang tiruan/KW, terlebih dalam jumlah lebih dari kewajaran pemakaian pribadi.",
+      "actionEn": "Avoid bringing counterfeit items, especially beyond personal-use quantities."
+    },
+    {
+      "id": "food_snacks",
+      "status": "allowed_note",
+      "agency": "BPOM / Barantin",
+      "nameId": "Makanan Ringan, Cokelat, Biskuit, Kopi, & Oleh-oleh Kemasan",
+      "nameEn": "Snacks, Chocolate, Biscuits, Coffee, & Packaged Souvenirs",
+      "keywords": ["snack", "makanan", "cokelat", "coklat", "biskuit", "permen", "kopi", "teh", "oleh-oleh", "souvenir", "mie instan", "matcha", "kurma", "kue", "chocolate", "food", "coffee", "tea", "candy"],
+      "summaryId": "Makanan olahan kering dalam kemasan pabrik untuk konsumsi pribadi/oleh-oleh umumnya diperbolehkan tanpa izin BPOM khusus, selama tidak mengandung daging/produk hewan terlarang dan jumlahnya wajar.",
+      "summaryEn": "Factory-sealed dry processed foods for personal consumption/gifts are generally permitted without special BPOM permits, provided they contain no restricted meat and are in reasonable quantities.",
+      "actionId": "Pastikan tidak ada kandungan daging (mis. bak kwa/kaldu daging terlarang) dan total nilai belanja tetap dihitung terhadap batas FOB USD 500.",
+      "actionEn": "Verify no restricted meat ingredients and include total value in your USD 500 FOB tally."
+    },
+    {
+      "id": "laptop_camera",
+      "status": "allowed_note",
+      "agency": "Bea Cukai",
+      "nameId": "Laptop, Kamera, Lensa, Jam Pintar, & Elektronik Non-Seluler",
+      "nameEn": "Laptops, Cameras, Lenses, Smartwatches, & Non-Cellular Electronics",
+      "keywords": ["laptop", "macbook", "kamera", "camera", "lensa", "lens", "sony", "canon", "fujifilm", "smartwatch", "apple watch", "airpods", "headphone", "playstation", "ps5", "nintendo", "switch", "elektronik", "gadget"],
+      "summaryId": "Elektronik non-seluler (tanpa slot SIM/eSIM seluler) TIDAK perlu registrasi IMEI. Jika dibeli di luar negeri untuk dipakai pribadi di Indonesia, nilainya masuk ke hitungan pembebasan FOB USD 500.",
+      "summaryEn": "Non-cellular electronics (no cellular SIM/eSIM) do NOT require IMEI registration. If purchased abroad for personal use in Indonesia, their value counts toward the USD 500 FOB allowance.",
+      "actionId": "Jika barang mahal (mis. kamera/laptop kerja) sudah dibawa dari Indonesia sebelum berangkat, daftarkan form BC 3.4 saat keberangkatan agar bebas saat pulang.",
+      "actionEn": "If bringing expensive work gear from Indonesia abroad, register form BC 3.4 upon departure so it re-enters duty-free."
+    },
+    {
+      "id": "powerbank_battery",
+      "status": "allowed_note",
+      "agency": "Otoritas Penerbangan / Maskapai (Avsec)",
+      "nameId": "Powerbank & Baterai Lithium (Aturan Keselamatan Penerbangan)",
+      "nameEn": "Powerbanks & Lithium Batteries (Aviation Safety)",
+      "keywords": ["powerbank", "power bank", "baterai", "battery", "lithium", "charger"],
+      "summaryId": "Bukan larangan Bea Cukai, melainkan aturan keselamatan penerbangan (Avsec): powerbank wajib dibawa di bagasi kabin (dilarang di bagasi tercatat) dengan batas kapasitas umumnya ≤ 100 Wh (atau 100–160 Wh izin maskapai).",
+      "summaryEn": "Not a Customs restriction, but an aviation safety rule: powerbanks must be in carry-on luggage only (prohibited in checked baggage), typically ≤ 100 Wh (100–160 Wh with airline approval).",
+      "actionId": "Simpan di tas kabin dan cek label kapasitas (Wh/mAh) sesuai ketentuan maskapai Anda.",
+      "actionEn": "Pack in cabin baggage only and check Wh/mAh limits with your airline."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "version": "2026.12.24",
+      "summaryId": "Verifikasi penuh aturan terbaru per Des 2026: PMK 34/2025, PMK 82/2024 jo. PMK 34/2026, PMK 131/2024, Permendag 16/2025, KMK Kurs No. 61/MK/EF.2/2026 (23–29 Des 2026), serta koreksi PPh 5%/10% non-pribadi & kuota vape/rokok elektrik.",
+      "summaryEn": "Full verification as of Dec 2026: PMK 34/2025, PMK 82/2024 as amended by PMK 34/2026, PMK 131/2024, Permendag 16/2025, KMK Exchange Rate No. 61/MK/EF.2/2026 (23–29 Dec 2026), plus 5%/10% non-personal Income Tax & e-cigarette quotas."
+    },
+    {
+      "date": "2025-08-29",
+      "version": "2025.08.29",
+      "summaryId": "Permendag No. 16 Tahun 2025 berlaku, mencabut Permendag 36/2023 jo. 8/2024 mengenai kebijakan impor & barang bawaan.",
+      "summaryEn": "Permendag No. 16/2025 took effect, revoking Permendag 36/2023 as amended on import policies & passenger baggage."
+    },
+    {
+      "date": "2025-06-06",
+      "version": "2025.06.06",
+      "summaryId": "PMK No. 34 Tahun 2025 berlaku: pembebasan penuh Haji Reguler, FOB USD 2.500 Haji Khusus, pembebasan hadiah lomba WNI, pengecualian PPh barang pribadi, serta tarif flat BM 10% & PPh 5% (10% non-NPWP) untuk non-pribadi.",
+      "summaryEn": "PMK No. 34/2025 took effect: full exemption for Regular Hajj, FOB USD 2,500 for Special Hajj, WNI competition prize exemption, Income Tax exemption for personal goods, and flat 10% duty + 5% (10% non-NPWP) Income Tax for non-personal goods."
+    }
+  ]
+}
