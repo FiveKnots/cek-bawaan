@@ -113,6 +113,28 @@ describe('Search accuracy, typo tolerance, and performance (< 1s)', () => {
     assert.equal(res.status, 'no_results');
     assert.equal(res.results.length, 0);
   });
+
+  it('maps all 7 quick-search traveler terms directly to exact BTKI 2022 headings', () => {
+    const expectations = [
+      ['baju', /^(6109|6205|6206)/],
+      ['celana', /^(6203|6204)/],
+      ['abaya', /^(62044|61044)/],
+      ['obat2an', /^3004/],
+      ['parfum', /^33030000$/],
+      ['coklat', /^1806/],
+      ['permen', /^1704/],
+    ];
+    for (const [term, pattern] of expectations) {
+      const res = searchHsCodes(term, index);
+      assert.equal(res.status, 'ok', `Expected ok for "${term}"`);
+      assert.ok(res.results.length >= 1 && res.results.length <= 5);
+      assert.match(
+        res.results[0].entry.code,
+        pattern,
+        `Top result for "${term}" was ${res.results[0].entry.code}, expected ${pattern}`
+      );
+    }
+  });
 });
 
 describe('Lartas lookup & staleness rules', () => {

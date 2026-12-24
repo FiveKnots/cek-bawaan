@@ -378,5 +378,45 @@
     "dasar_hukum": "Permendag No. 16 Tahun 2025; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
     "sumber_url": "https://peraturan.bpk.go.id/Details/323106/permendag-no-16-tahun-2025",
     "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "61",
+    "status": "dibatasi",
+    "instansi": "Kementerian Perdagangan (Kemendag)",
+    "syarat": "Impor pakaian jadi rajutan/kaitan (kaos, T-shirt, gaun rajut, sweater) untuk kegiatan usaha/komersial termasuk jastip wajib memenuhi ketentuan impor (Persetujuan Impor/PI & Laporan Surveyor/LS).",
+    "pengecualian_penumpang": "Untuk barang bawaan pribadi penumpang (dipakai sendiri atau oleh-oleh dalam jumlah wajar), dikecualikan dari kewajiban PI/LS Kemendag. Jika dibawa untuk jualan/jastip (non-pribadi), ketentuan Lartas impor umum berlaku penuh.",
+    "dasar_hukum": "Permendag No. 16 Tahun 2025 tentang Kebijakan dan Pengaturan Impor; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/323106/permendag-no-16-tahun-2025",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "62",
+    "status": "dibatasi",
+    "instansi": "Kementerian Perdagangan (Kemendag)",
+    "syarat": "Impor pakaian jadi bukan rajutan (kemeja, blus, celana panjang/jeans, abaya, gamis, gaun) untuk kegiatan usaha/komersial termasuk jastip wajib memenuhi ketentuan impor (PI & LS).",
+    "pengecualian_penumpang": "Untuk barang bawaan pribadi penumpang (pemakaian sendiri atau oleh-oleh dalam jumlah wajar), dikecualikan dari kewajiban PI/LS Kemendag. Untuk barang jastip/jualan (non-pribadi), wajib memenuhi perizinan impor & PIBK.",
+    "dasar_hukum": "Permendag No. 16 Tahun 2025 tentang Kebijakan dan Pengaturan Impor; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/323106/permendag-no-16-tahun-2025",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "1806",
+    "status": "dibatasi",
+    "instansi": "BPOM (Badan Pengawas Obat dan Makanan)",
+    "syarat": "Cokelat dan olahan makanan mengandung kakao yang diimpor untuk diedarkan/komersial wajib memiliki Izin Edar Pangan Olahan & Surat Keterangan Impor (SKI) BPOM.",
+    "pengecualian_penumpang": "Sebagai barang bawaan pribadi penumpang (konsumsi sendiri atau oleh-oleh dalam jumlah wajar, kemasan pabrik, tidak diperjualbelikan), dikecualikan dari kewajiban SKI BPOM. Nilai tetap dihitung terhadap batas FOB USD 500.",
+    "dasar_hukum": "Peraturan BPOM No. 27 Tahun 2022 jo. Peraturan BPOM No. 28 Tahun 2023 tentang Pengawasan Pemasukan Obat dan Makanan ke Dalam Wilayah Indonesia",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/285056/perka-bpom-no-28-tahun-2023",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "1704",
+    "status": "dibatasi",
+    "instansi": "BPOM (Badan Pengawas Obat dan Makanan)",
+    "syarat": "Kembang gula/permen (termasuk permen lunak/gummy, permen karet, dan cokelat putih) yang diimpor untuk diedarkan/komersial wajib memiliki Izin Edar & SKI BPOM.",
+    "pengecualian_penumpang": "Sebagai barang bawaan pribadi penumpang (konsumsi sendiri atau oleh-oleh dalam jumlah wajar, tidak diperjualbelikan), dikecualikan dari kewajiban SKI BPOM. Pastikan tidak mengandung bahan terlarang (mis. ekstrak ganja/CBD).",
+    "dasar_hukum": "Peraturan BPOM No. 27 Tahun 2022 jo. Peraturan BPOM No. 28 Tahun 2023 tentang Pengawasan Pemasukan Obat dan Makanan ke Dalam Wilayah Indonesia",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/285056/perka-bpom-no-28-tahun-2023",
+    "diverifikasi_pada": "2026-12-24"
   }
 ]

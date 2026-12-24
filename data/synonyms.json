@@ -11,8 +11,8 @@
   },
   {
     "istilah": "Obat-obatan / medikamen eceran (resep & bebas)",
-    "kata_kunci": ["obat", "obat obatan", "medikamen", "parasetamol", "paracetamol", "ibuprofen", "antibiotik", "obat demam", "obat batuk", "obat maag", "obat alergi", "panadol", "salep", "obat herbal", "medicine", "medicament", "pills", "tablet obat"],
-    "hs_prefix": ["3004", "3003"]
+    "kata_kunci": ["obat2an", "obat2", "obat", "obat obatan", "medikamen", "parasetamol", "paracetamol", "ibuprofen", "antibiotik", "obat demam", "obat batuk", "obat maag", "obat alergi", "panadol", "salep", "obat herbal", "medicine", "medicament", "pills", "tablet obat"],
+    "hs_prefix": ["30049099", "30049051", "30049096", "30049030", "3004"]
   },
   {
     "istilah": "Obat penenang / psikotropika",
@@ -153,5 +153,30 @@
     "istilah": "Alat kesehatan / instrumen medis",
     "kata_kunci": ["alat kesehatan", "alkes", "tensimeter", "stetoskop", "jarum suntik", "termometer medis", "medical device"],
     "hs_prefix": ["9018"]
+  },
+  {
+    "istilah": "Baju (kaos / T-shirt, kemeja, & blus)",
+    "kata_kunci": ["baju", "kaos", "kaus", "tshirt", "t shirt", "kemeja", "blus", "atasan", "pakaian", "baju pria", "baju wanita", "baju anak", "shirt", "blouse", "clothes", "apparel"],
+    "hs_prefix": ["61091010", "61091020", "62052090", "62063090", "62053090"]
+  },
+  {
+    "istilah": "Celana panjang, celana pendek, & jeans",
+    "kata_kunci": ["celana", "celana panjang", "celana pendek", "jeans", "celana jeans", "denim", "chino", "celana pria", "celana wanita", "pants", "trousers", "shorts"],
+    "hs_prefix": ["62034290", "62046200", "62034300", "62046300", "62034990"]
+  },
+  {
+    "istilah": "Abaya, gamis, kaftan, & gaun wanita",
+    "kata_kunci": ["abaya", "gamis", "kaftan", "gaun", "dress", "baju muslimah", "jubah wanita", "long dress", "maxi dress", "baju arab"],
+    "hs_prefix": ["62044300", "62044290", "62044400", "61044300", "61044200"]
+  },
+  {
+    "istilah": "Coklat / cokelat (batangan, praline, & olahan kakao)",
+    "kata_kunci": ["coklat", "cokelat", "chocolate", "coklat batangan", "cokelat batangan", "praline", "truffle", "royce", "kitkat", "lindt", "toblerone", "ferrero", "coklat dubai", "kakao"],
+    "hs_prefix": ["18063100", "18063200", "18069010", "18069090", "17049020"]
+  },
+  {
+    "istilah": "Permen / kembang gula (keras, lunak/gummy, & permen karet)",
+    "kata_kunci": ["permen", "kembang gula", "candy", "gummy", "permen lunak", "permen karet", "chewing gum", "lollipop", "lolipop", "pastiles", "permen mint", "manisan", "sweets"],
+    "hs_prefix": ["17049099", "17049091", "17041000", "17049010", "17049020"]
   }
 ]
