@@ -2,13 +2,13 @@
  * Cek Bawaan — Main Interactive Application Controller
  */
 
-import { calculateDuties } from './calculator.js?v=20261224-2';
-import { COPY } from './i18n.js?v=20261224-2';
+import { calculateDuties } from './calculator.js?v=20261224-3';
+import { COPY } from './i18n.js?v=20261224-3';
 import {
   loadRulesData,
   saveEndpoint,
   clearCachedRules,
-} from './data-loader.js?v=20261224-2';
+} from './data-loader.js?v=20261224-3';
 import {
   formatIdr,
   formatUsd,
@@ -16,7 +16,7 @@ import {
   buildTextSummary,
   decodeStateFromQuery,
   downloadSummaryImage,
-} from './share.js?v=20261224-2';
+} from './share.js?v=20261224-3';
 import {
   MIN_QUERY_LENGTH,
   UNMATCHED_LOG_KEY,
@@ -25,7 +25,7 @@ import {
   findLartasForHsCode,
   logUnmatchedKeyword,
   getUnmatchedKeywords,
-} from './hs-search.js?v=20261224-2';
+} from './hs-search.js?v=20261224-3';
 
 const state = {
   lang: 'id',
@@ -664,9 +664,9 @@ async function ensureHsDataLoaded(forceRetry = false) {
 
   try {
     const [hsRes, synRes, lartasRes] = await Promise.all([
-      fetch('./data/hs-code.json?v=20261224-2'),
-      fetch('./data/synonyms.json?v=20261224-2'),
-      fetch('./data/lartas.json?v=20261224-2'),
+      fetch('./data/hs-code.json?v=20261224-3'),
+      fetch('./data/synonyms.json?v=20261224-3'),
+      fetch('./data/lartas.json?v=20261224-3'),
     ]);
     if (!hsRes.ok || !synRes.ok || !lartasRes.ok) {
       throw new Error('HTTP error loading HS/Lartas dataset');
@@ -891,7 +891,7 @@ function renderHsDetail(selected) {
     ${lartasBlockHtml}
 
     <div class="hs-detail-actions">
-      <a class="btn btn-dark" href="https://intr.insw.go.id" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-dark" href="https://www.insw.go.id/intr" target="_blank" rel="noopener noreferrer">
         ${escapeHtml(c.lartas.inswBtn)}
       </a>
     </div>
