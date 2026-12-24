@@ -2,13 +2,13 @@
  * Cek Bawaan — Main Interactive Application Controller
  */
 
-import { calculateDuties } from './calculator.js?v=20261224-5';
-import { COPY } from './i18n.js?v=20261224-5';
+import { calculateDuties } from './calculator.js?v=20261224-6';
+import { COPY } from './i18n.js?v=20261224-6';
 import {
   loadRulesData,
   saveEndpoint,
   clearCachedRules,
-} from './data-loader.js?v=20261224-5';
+} from './data-loader.js?v=20261224-6';
 import {
   formatIdr,
   formatUsd,
@@ -16,16 +16,23 @@ import {
   buildTextSummary,
   decodeStateFromQuery,
   downloadSummaryImage,
-} from './share.js?v=20261224-5';
+} from './share.js?v=20261224-6';
 import {
   MIN_QUERY_LENGTH,
   UNMATCHED_LOG_KEY,
+  hasCjkChars,
   buildSearchIndex,
   searchHsCodes,
   findLartasForHsCode,
   logUnmatchedKeyword,
   getUnmatchedKeywords,
-} from './hs-search.js?v=20261224-5';
+} from './hs-search.js?v=20261224-6';
+
+const QUICK_HS_SAMPLES = {
+  id: ['baju', 'celana', 'abaya', 'obat2an', 'parfum', 'coklat', 'permen'],
+  en: ['clothes', 'pants', 'abaya', 'medicine', 'perfume', 'chocolate', 'candy'],
+  zh: ['衣服', '裤子', '长袍', '药品', '香水', '巧克力', '糖果'],
+};
 
 const state = {
   lang: 'id',
@@ -59,6 +66,13 @@ function getCopy() {
   return COPY[state.lang] || COPY.id;
 }
 
+function pickLocale(obj, base) {
+  if (!obj) return '';
+  if (state.lang === 'zh') return obj[`${base}Zh`] || obj[`${base}En`] || obj[`${base}Id`] || '';
+  if (state.lang === 'en') return obj[`${base}En`] || obj[`${base}Id`] || '';
+  return obj[`${base}Id`] || '';
+}
+
 function showToast(msg) {
   const el = $('toast');
   if (!el) return;
@@ -84,16 +98,37 @@ function escapeHtml(str) {
 
 function applyStaticCopy() {
   const c = getCopy();
+  const isZh = state.lang === 'zh';
   const isEn = state.lang === 'en';
-  document.documentElement.lang = state.lang;
-  document.title = isEn
+  document.documentElement.lang = isZh ? 'zh-CN' : state.lang;
+  document.title = isZh
+    ? 'Cek Bawaan — 印尼入境随身行李税费估算'
+    : isEn
     ? 'Cek Bawaan — Indonesian Customs Baggage Duty Estimator'
     : 'Cek Bawaan — Estimasi Pungutan Barang Bawaan Luar Negeri';
-  $('brand-sub').textContent = isEn ? 'ESTIMATE · PMK 34/2025' : 'ESTIMASI · PMK 34/2025';
-  $('alcohol-max-badge').textContent = isEn ? 'max 1 L · 21+' : 'maks 1 L · 21+';
+  $('brand-sub').textContent = isZh
+    ? '估算 · PMK 34/2025'
+    : isEn
+    ? 'ESTIMATE · PMK 34/2025'
+    : 'ESTIMASI · PMK 34/2025';
+  $('alcohol-max-badge').textContent = isZh
+    ? '限 1 升 · 21+'
+    : isEn
+    ? 'max 1 L · 21+'
+    : 'maks 1 L · 21+';
   $('hero-heading').textContent = c.tagline;
   $('independent-note').textContent = c.independentNote;
   $('estimate-stamp').textContent = c.estimateBadge;
+
+  // Localize quick-search chips for HS Code finder
+  const quickSamples = QUICK_HS_SAMPLES[state.lang] || QUICK_HS_SAMPLES.id;
+  document.querySelectorAll('#hs-quick-examples [data-hs-sample]').forEach((btn, idx) => {
+    const label = quickSamples[idx];
+    if (label) {
+      btn.dataset.hsSample = label;
+      btn.textContent = label;
+    }
+  });
 
   // Nav tabs
   document.querySelector('[data-i18n="tabs.calculator"]').textContent = c.tabs.calculator;
@@ -222,22 +257,23 @@ function applyStaticCopy() {
 
 function renderPassengerProfiles() {
   const wrap = $('passenger-profiles');
-  const isEn = state.lang === 'en';
   wrap.innerHTML = state.rules.passengerTypes
     .map((p) => {
       const pressed = state.passengerType === p.id;
       const badge = p.fullExemption
-        ? isEn
+        ? state.lang === 'zh'
+          ? '全额免税'
+          : state.lang === 'en'
           ? 'Full Exempt'
           : 'Bebas Penuh'
         : `FOB $${p.exemptionUsd.toLocaleString('en-US')}`;
       return `
         <button type="button" class="choice-card" data-passenger="${escapeHtml(p.id)}" aria-pressed="${pressed}">
           <div class="choice-card-head">
-            <span class="choice-title">${escapeHtml(isEn ? p.labelEn : p.labelId)}</span>
+            <span class="choice-title">${escapeHtml(pickLocale(p, 'label'))}</span>
             <span class="choice-tag">${escapeHtml(badge)}</span>
           </div>
-          <span class="choice-desc">${escapeHtml(isEn ? p.descEn : p.descId)}</span>
+          <span class="choice-desc">${escapeHtml(pickLocale(p, 'desc'))}</span>
         </button>
       `;
     })
@@ -263,13 +299,13 @@ function renderCurrencyOptions() {
 
 function renderTobaccoInputs() {
   const wrap = $('tobacco-fields');
-  const isEn = state.lang === 'en';
+  const maxPrefix = state.lang === 'zh' ? '限' : state.lang === 'en' ? 'max' : 'maks';
   wrap.innerHTML = state.rules.excise.tobacco
     .map((t) => {
       const val = state.excise[t.id] || '';
-      const unit = isEn ? t.unitEn : t.unitId;
-      const label = isEn ? t.labelEn : t.labelId;
-      const maxStr = `${isEn ? 'max' : 'maks'} ${t.max} ${unit}`;
+      const unit = pickLocale(t, 'unit');
+      const label = pickLocale(t, 'label');
+      const maxStr = `${maxPrefix} ${t.max} ${unit}`;
       return `
         <div class="excise-field">
           <label for="excise-${escapeHtml(t.id)}">
@@ -332,7 +368,9 @@ function renderItemsList(calc) {
   emptyBox.hidden = true;
   headerEl.hidden = false;
   $('items-count').textContent =
-    state.lang === 'en'
+    state.lang === 'zh'
+      ? `${state.items.length} 项物品`
+      : state.lang === 'en'
       ? `${state.items.length} item line(s)`
       : `${state.items.length} baris barang`;
 
@@ -342,6 +380,8 @@ function renderItemsList(calc) {
     luxury: c.itemForm.presetLuxury,
     excise: c.itemForm.presetExcise,
   };
+
+  const numLocale = state.lang === 'zh' ? 'zh-CN' : state.lang === 'en' ? 'en-US' : 'id-ID';
 
   listEl.innerHTML = calc.items
     .map((item) => {
@@ -361,7 +401,7 @@ function renderItemsList(calc) {
       }
 
       const unitPriceFormatted = Number(item.unitPrice).toLocaleString(
-        state.lang === 'en' ? 'en-US' : 'id-ID',
+        numLocale,
         { maximumFractionDigits: 2 }
       );
 
@@ -548,14 +588,18 @@ function renderAlerts(calc) {
     const detailLines = [c.alerts.exciseOverBody];
     if (calc.excise.alcoholExceeds) {
       detailLines.push(
-        state.lang === 'en'
+        state.lang === 'zh'
+          ? `酒类饮品（MMEA）：已输入 ${calc.excise.alcoholLiters} 升（免税上限 1 升，超出 ${calc.excise.alcoholExcess} 升将予销毁）。`
+          : state.lang === 'en'
           ? `Alcohol: ${calc.excise.alcoholLiters} L entered (limit 1 L, excess ${calc.excise.alcoholExcess} L destroyed).`
           : `Alkohol (MMEA): ${calc.excise.alcoholLiters} L diinput (batas 1 L, kelebihan ${calc.excise.alcoholExcess} L dimusnahkan).`
       );
     }
     if (calc.excise.tobaccoExceeds) {
       detailLines.push(
-        state.lang === 'en'
+        state.lang === 'zh'
+          ? `烟草/电子烟按比例合并限额：${calc.excise.tobaccoQuotaPercent}%（上限 100%）。`
+          : state.lang === 'en'
           ? `Tobacco/vape proportional quota: ${calc.excise.tobaccoQuotaPercent}% (limit 100%).`
           : `Kuota proporsional tembakau/vape: ${calc.excise.tobaccoQuotaPercent}% (batas maks 100%).`
       );
@@ -664,9 +708,9 @@ async function ensureHsDataLoaded(forceRetry = false) {
 
   try {
     const [hsRes, synRes, lartasRes] = await Promise.all([
-      fetch('./data/hs-code.json?v=20261224-5'),
-      fetch('./data/synonyms.json?v=20261224-5'),
-      fetch('./data/lartas.json?v=20261224-5'),
+      fetch('./data/hs-code.json?v=20261224-6'),
+      fetch('./data/synonyms.json?v=20261224-6'),
+      fetch('./data/lartas.json?v=20261224-6'),
     ]);
     if (!hsRes.ok || !synRes.ok || !lartasRes.ok) {
       throw new Error('HTTP error loading HS/Lartas dataset');
@@ -743,7 +787,8 @@ function renderHsSearchArea() {
   noResults.hidden = true;
 
   const trimmed = state.lartasQuery.trim();
-  minHint.hidden = trimmed.length >= MIN_QUERY_LENGTH;
+  const minLen = hasCjkChars(trimmed) ? 2 : MIN_QUERY_LENGTH;
+  minHint.hidden = trimmed.length >= minLen;
 
   if (state.hsStatus === 'loading') {
     loadingBox.hidden = false;
@@ -757,7 +802,7 @@ function renderHsSearchArea() {
     return;
   }
 
-  if (trimmed.length < MIN_QUERY_LENGTH) {
+  if (trimmed.length < minLen) {
     return;
   }
 
@@ -1000,7 +1045,6 @@ function renderLartasFilters() {
 
 function renderLartasResults() {
   const c = getCopy();
-  const isEn = state.lang === 'en';
 
   const matches = state.rules.lartas.filter((item) => {
     if (state.lartasFilter !== 'all' && item.status !== state.lartasFilter) {
@@ -1012,9 +1056,9 @@ function renderLartasResults() {
   const grid = $('lartas-results');
   grid.innerHTML = matches
     .map((item) => {
-      const name = isEn ? item.nameEn : item.nameId;
-      const summary = isEn ? item.summaryEn : item.summaryId;
-      const action = isEn ? item.actionEn : item.actionId;
+      const name = pickLocale(item, 'name');
+      const summary = pickLocale(item, 'summary');
+      const action = pickLocale(item, 'action');
       const statusText = c.lartas.statusLabels[item.status] || item.status;
 
       return `
@@ -1064,7 +1108,8 @@ function renderUnmatchedLog() {
 
 function renderRulesTab() {
   const c = getCopy();
-  const isEn = state.lang === 'en';
+  const agePrefix = state.lang === 'zh' ? '年龄 ≥' : state.lang === 'en' ? 'Age ≥' : 'Usia ≥';
+  const propLabel = state.lang === 'zh' ? '按比例合并' : state.lang === 'en' ? 'proportional' : 'proporsional';
 
   // Comparison table
   $('compare-tbody').innerHTML = c.rulesTab.rows
@@ -1082,14 +1127,14 @@ function renderRulesTab() {
   // Excise quota table
   const exRows = [
     [
-      isEn ? state.rules.excise.alcohol.labelEn : state.rules.excise.alcohol.labelId,
-      `${state.rules.excise.alcohol.max} ${isEn ? state.rules.excise.alcohol.unitEn : state.rules.excise.alcohol.unitId}`,
-      `${isEn ? 'Age' : 'Usia'} ≥ ${state.rules.excise.alcohol.minAge}`,
+      pickLocale(state.rules.excise.alcohol, 'label'),
+      `${state.rules.excise.alcohol.max} ${pickLocale(state.rules.excise.alcohol, 'unit')}`,
+      `${agePrefix} ${state.rules.excise.alcohol.minAge}`,
     ],
     ...state.rules.excise.tobacco.map((t) => [
-      isEn ? t.labelEn : t.labelId,
-      `${t.max} ${isEn ? t.unitEn : t.unitId}`,
-      `${isEn ? 'Age' : 'Usia'} ≥ ${state.rules.excise.tobaccoMinAge} (${isEn ? 'proportional' : 'proporsional'})`,
+      pickLocale(t, 'label'),
+      `${t.max} ${pickLocale(t, 'unit')}`,
+      `${agePrefix} ${state.rules.excise.tobaccoMinAge} (${propLabel})`,
     ]),
   ];
 
@@ -1112,7 +1157,7 @@ function renderRulesTab() {
     .map(
       (cur) => `
       <tr>
-        <td><strong class="mono">${escapeHtml(cur.code)}</strong> · ${escapeHtml(isEn ? cur.nameEn : cur.nameId)}</td>
+        <td><strong class="mono">${escapeHtml(cur.code)}</strong> · ${escapeHtml(pickLocale(cur, 'name'))}</td>
         <td class="num mono">${escapeHtml(cur.unit)}</td>
         <td class="num mono">Rp ${cur.rateIdr.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
       </tr>
@@ -1129,7 +1174,7 @@ function renderRulesTab() {
           <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.code)}</a>
           <span class="mono" style="font-size:11.5px;color:var(--ink-muted);margin-left:6px;">(${escapeHtml(l.effectiveDate)})</span>
         </div>
-        <p class="legal-desc">${escapeHtml(isEn ? l.titleEn : l.titleId)}</p>
+        <p class="legal-desc">${escapeHtml(pickLocale(l, 'title'))}</p>
       </li>
     `
     )
@@ -1141,7 +1186,7 @@ function renderRulesTab() {
       (entry) => `
       <li class="changelog-item">
         <div class="legal-code mono">${escapeHtml(entry.date)} · v${escapeHtml(entry.version)}</div>
-        <p class="legal-desc">${escapeHtml(isEn ? entry.summaryEn : entry.summaryId)}</p>
+        <p class="legal-desc">${escapeHtml(pickLocale(entry, 'summary'))}</p>
       </li>
     `
     )
@@ -1236,7 +1281,13 @@ function wireEvents() {
     const qty = Math.max(1, Math.floor(Number($('item-qty').value) || 1));
     if (!Number.isFinite(price) || price <= 0) {
       $('item-price').focus();
-      showToast(state.lang === 'en' ? 'Enter a valid item price' : 'Masukkan harga barang yang valid');
+      showToast(
+        state.lang === 'zh'
+          ? '请输入有效的物品价格'
+          : state.lang === 'en'
+          ? 'Enter a valid item price'
+          : 'Masukkan harga barang yang valid'
+      );
       return;
     }
 
@@ -1274,7 +1325,12 @@ function wireEvents() {
     state.items = [
       {
         id: 'sample-1',
-        name: state.lang === 'en' ? 'Overseas Shopping (Sample)' : 'Belanjaan Luar Negeri (Contoh)',
+        name:
+          state.lang === 'zh'
+            ? '境外购物（示例）'
+            : state.lang === 'en'
+            ? 'Overseas Shopping (Sample)'
+            : 'Belanjaan Luar Negeri (Contoh)',
         category: 'general',
         price: 700,
         currency: 'USD',
@@ -1397,7 +1453,13 @@ function wireEvents() {
     const json = JSON.stringify(logs, null, 2);
     try {
       await navigator.clipboard.writeText(json);
-      showToast(state.lang === 'en' ? 'Anonymous keyword log copied' : 'Log kata kunci anonim disalin');
+      showToast(
+        state.lang === 'zh'
+          ? '已复制匿名关键词日志'
+          : state.lang === 'en'
+          ? 'Anonymous keyword log copied'
+          : 'Log kata kunci anonim disalin'
+      );
     } catch {
       window.prompt('JSON', json);
     }
@@ -1411,7 +1473,13 @@ function wireEvents() {
     }
     state.hsLastLoggedQuery = '';
     renderUnmatchedLog();
-    showToast(state.lang === 'en' ? 'Log cleared' : 'Log dibersihkan');
+    showToast(
+      state.lang === 'zh'
+        ? '已清空日志'
+        : state.lang === 'en'
+        ? 'Log cleared'
+        : 'Log dibersihkan'
+    );
   });
 
   // Google Sheets endpoint controls
@@ -1419,7 +1487,13 @@ function wireEvents() {
     const url = $('sheets-endpoint-input').value.trim();
     saveEndpoint(url);
     await reloadRules();
-    showToast(state.lang === 'en' ? 'Rules data reloaded' : 'Data aturan dimuat ulang');
+    showToast(
+      state.lang === 'zh'
+        ? '已重新加载规则数据'
+        : state.lang === 'en'
+        ? 'Rules data reloaded'
+        : 'Data aturan dimuat ulang'
+    );
   });
 
   $('sheets-reset-btn').addEventListener('click', async () => {
@@ -1427,7 +1501,13 @@ function wireEvents() {
     clearCachedRules();
     $('sheets-endpoint-input').value = '';
     await reloadRules();
-    showToast(state.lang === 'en' ? 'Switched to built-in verified rules' : 'Kembali ke data terverifikasi bawaan');
+    showToast(
+      state.lang === 'zh'
+        ? '已切换回内置已核验数据'
+        : state.lang === 'en'
+        ? 'Switched to built-in verified rules'
+        : 'Kembali ke data terverifikasi bawaan'
+    );
   });
 }
 

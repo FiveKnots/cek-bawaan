@@ -7,7 +7,7 @@
  * 4. Always fall back to verified bundled `data/rules.json`.
  */
 
-import { CONFIG } from './config.js?v=20261224-2';
+import { CONFIG } from './config.js?v=20261224-6';
 
 function isValidRulesPayload(data) {
   return (

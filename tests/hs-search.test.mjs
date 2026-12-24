@@ -135,6 +135,52 @@ describe('Search accuracy, typo tolerance, and performance (< 1s)', () => {
       );
     }
   });
+
+  it('maps Simplified Chinese traveler terms directly to exact BTKI 2022 headings', () => {
+    const expectations = [
+      ['衣服', /^(6109|6205|6206)/],
+      ['裤子', /^(6203|6204)/],
+      ['长袍', /^(62044|61044)/],
+      ['药品', /^3004/],
+      ['眼药水', /^3004/],
+      ['香水', /^33030000$/],
+      ['巧克力', /^1806/],
+      ['糖果', /^1704/],
+      ['手机', /^85171300$/],
+    ];
+    for (const [term, pattern] of expectations) {
+      const res = searchHsCodes(term, index);
+      assert.equal(res.status, 'ok', `Expected ok for "${term}"`);
+      assert.ok(res.results.length >= 1 && res.results.length <= 5);
+      assert.match(
+        res.results[0].entry.code,
+        pattern,
+        `Top result for "${term}" was ${res.results[0].entry.code}, expected ${pattern}`
+      );
+    }
+  });
+
+  it('maps English quick-search traveler terms directly to exact BTKI 2022 headings', () => {
+    const expectations = [
+      ['clothes', /^(6109|6205|6206)/],
+      ['pants', /^(6203|6204)/],
+      ['abaya', /^(62044|61044)/],
+      ['medicine', /^3004/],
+      ['perfume', /^33030000$/],
+      ['chocolate', /^1806/],
+      ['candy', /^1704/],
+    ];
+    for (const [term, pattern] of expectations) {
+      const res = searchHsCodes(term, index);
+      assert.equal(res.status, 'ok', `Expected ok for "${term}"`);
+      assert.ok(res.results.length >= 1 && res.results.length <= 5);
+      assert.match(
+        res.results[0].entry.code,
+        pattern,
+        `Top result for "${term}" was ${res.results[0].entry.code}, expected ${pattern}`
+      );
+    }
+  });
 });
 
 describe('Lartas lookup & staleness rules', () => {

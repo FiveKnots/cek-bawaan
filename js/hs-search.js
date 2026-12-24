@@ -17,14 +17,18 @@ export const STALE_VERIFICATION_DAYS = 30;
 export const UNMATCHED_LOG_KEY = 'cek_bawaan_unmatched_lartas_v1';
 
 /**
- * Normalize text: lowercase, remove punctuation, collapse whitespace.
+ * Normalize text: lowercase, remove punctuation (preserving Latin, digits, and CJK), collapse whitespace.
  */
 export function normalizeText(str) {
   return String(str || '')
     .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/[^a-z0-9\u4e00-\u9fff\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+export function hasCjkChars(str) {
+  return /[\u4e00-\u9fff]/.test(String(str || ''));
 }
 
 /**
@@ -266,9 +270,9 @@ function matchSynonyms(normQuery, queryTokens, index) {
     for (const phrase of syn.phrases) {
       if (phrase === normQuery) {
         bestScore = Math.max(bestScore, 100);
-      } else if (phrase.includes(normQuery) && normQuery.length >= 4) {
+      } else if (phrase.includes(normQuery) && (normQuery.length >= 4 || (hasCjkChars(normQuery) && normQuery.length >= 2))) {
         bestScore = Math.max(bestScore, 88);
-      } else if (normQuery.includes(phrase) && phrase.length >= 4) {
+      } else if (normQuery.includes(phrase) && (phrase.length >= 4 || (hasCjkChars(phrase) && phrase.length >= 2))) {
         bestScore = Math.max(bestScore, 84);
       }
     }
@@ -318,7 +322,8 @@ export function searchHsCodes(rawQuery, index, options = {}) {
   const normQuery = normalizeText(rawQuery);
   const digitsOnly = String(rawQuery || '').replace(/[^0-9]/g, '');
 
-  if (normQuery.length < MIN_QUERY_LENGTH) {
+  const minLen = hasCjkChars(normQuery) ? 2 : MIN_QUERY_LENGTH;
+  if (normQuery.length < minLen) {
     return { status: 'too_short', normQuery, results: [] };
   }
 

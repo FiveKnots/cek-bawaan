@@ -96,17 +96,32 @@ export function buildShareUrl(state) {
   return url.toString();
 }
 
+function pickLocale(obj, base, lang) {
+  if (!obj) return '';
+  if (lang === 'zh' && obj[`${base}Zh`]) return obj[`${base}Zh`];
+  if (lang === 'en' && obj[`${base}En`]) return obj[`${base}En`];
+  return obj[`${base}Id`] || obj[`${base}En`] || '';
+}
+
 export function buildTextSummary(calc, rules, lang, copy) {
-  const isEn = lang === 'en';
-  const profileLabel = isEn ? calc.passengerRule.labelEn : calc.passengerRule.labelId;
+  const profileLabel = pickLocale(calc.passengerRule, 'label', lang);
   const purposeLabel =
     calc.tripPurpose === 'non_personal' ? copy.purpose.nonPersonal : copy.purpose.personal;
+
+  const profileKey = lang === 'zh' ? '旅客身份' : lang === 'en' ? 'Profile' : 'Profil';
+  const purposeKey = lang === 'zh' ? '物品用途' : lang === 'en' ? 'Purpose' : 'Tujuan';
+  const footerNote =
+    lang === 'zh'
+      ? '说明：仅供参考估算 (PMK 203/2017 jo. PMK 34/2025)。官方入境申报：https://allindonesia.imigrasi.go.id/'
+      : lang === 'en'
+      ? 'Note: Estimate only (PMK 203/2017 jo. PMK 34/2025). Official declaration: https://allindonesia.imigrasi.go.id/'
+      : 'Catatan: Estimasi saja (PMK 203/2017 jo. PMK 34/2025). Deklarasi resmi: https://allindonesia.imigrasi.go.id/';
 
   const lines = [
     `*${copy.appName}* — ${copy.estimateBadge}`,
     `────────────────────`,
-    `${isEn ? 'Profile' : 'Profil'}: ${profileLabel}`,
-    `${isEn ? 'Purpose' : 'Tujuan'}: ${purposeLabel}`,
+    `${profileKey}: ${profileLabel}`,
+    `${purposeKey}: ${purposeLabel}`,
     `${copy.result.fobTotal}: ${formatIdr(calc.totals.totalFobIdr)} (${formatUsd(calc.totals.totalFobUsd)})`,
     `${copy.result.exemption}: ${
       calc.totals.exemptionLimitUsd === null && calc.tripPurpose === 'personal'
@@ -121,9 +136,7 @@ export function buildTextSummary(calc, rules, lang, copy) {
     `${copy.disclaimer.kursUsed} ${rules.kurs.kmkNumber} (USD = ${formatIdr(calc.usdRate)})`,
     `${copy.disclaimer.updatedLabel} ${rules.updatedAt}`,
     ``,
-    isEn
-      ? 'Note: Estimate only (PMK 203/2017 jo. PMK 34/2025). Official declaration: https://allindonesia.imigrasi.go.id/'
-      : 'Catatan: Estimasi saja (PMK 203/2017 jo. PMK 34/2025). Deklarasi resmi: https://allindonesia.imigrasi.go.id/',
+    footerNote,
   ];
   return lines.join('\n');
 }
@@ -132,7 +145,6 @@ export function buildTextSummary(calc, rules, lang, copy) {
  * Render a clean, high-resolution summary card PNG on an offscreen HTML5 Canvas.
  */
 export function downloadSummaryImage(calc, rules, lang, copy) {
-  const isEn = lang === 'en';
   const width = 1080;
   const height = 1320;
   const canvas = document.createElement('canvas');
@@ -170,7 +182,7 @@ export function downloadSummaryImage(calc, rules, lang, copy) {
 
   // Estimate pill inside header
   ctx.fillStyle = '#F59E0B';
-  roundRect(ctx, cardX + 52, cardY + 114, 440, 44, 10);
+  roundRect(ctx, cardX + 52, cardY + 114, 460, 44, 10);
   ctx.fill();
   ctx.fillStyle = '#15222E';
   ctx.font = '700 20px "Plus Jakarta Sans", -apple-system, sans-serif';
@@ -206,7 +218,7 @@ export function downloadSummaryImage(calc, rules, lang, copy) {
 
   // Profile & Channel chips
   y += 48;
-  const profileLabel = isEn ? calc.passengerRule.labelEn : calc.passengerRule.labelId;
+  const profileLabel = pickLocale(calc.passengerRule, 'label', lang);
   const purposeLabel =
     calc.tripPurpose === 'non_personal' ? copy.purpose.nonPersonal : copy.purpose.personal;
   ctx.fillStyle = '#F1EFE9';
@@ -262,21 +274,27 @@ export function downloadSummaryImage(calc, rules, lang, copy) {
   const alertLines = [];
   if (calc.flags.hasHkt) {
     alertLines.push(
-      isEn
+      lang === 'zh'
+        ? `• 须办理 IMEI 注册（${calc.flags.hktUnitCount} 台移动设备，海关注册免费）`
+        : lang === 'en'
         ? `• IMEI Registration required (${calc.flags.hktUnitCount} HKT device(s), free at Customs)`
         : `• Wajib Registrasi IMEI (${calc.flags.hktUnitCount} perangkat HKT, pendaftaran gratis)`
     );
   }
   if (calc.excise.hasAnyExcess) {
     alertLines.push(
-      isEn
+      lang === 'zh'
+        ? '• 消费税警告：超出免税限额 — 超额部分将被海关直接销毁！'
+        : lang === 'en'
         ? '• EXCISE ALERT: Exceeds quota — excess will be destroyed by Customs!'
         : '• PERINGATAN CUKAI: Melebihi kuota — kelebihan akan dimusnahkan!'
     );
   }
   if (calc.flags.cashMustDeclare) {
     alertLines.push(
-      isEn
+      lang === 'zh'
+        ? '• 携带现金 ≥ 1 亿印尼盾必须在红色通道申报。'
+        : lang === 'en'
         ? '• Cash ≥ IDR 100M must be declared at Red Channel.'
         : '• Uang tunai ≥ Rp 100 juta wajib dilaporkan di Jalur Merah.'
     );
@@ -306,14 +324,18 @@ export function downloadSummaryImage(calc, rules, lang, copy) {
   ctx.fillStyle = '#5B6773';
   ctx.font = '500 19px "Plus Jakarta Sans", -apple-system, sans-serif';
   ctx.fillText(
-    isEn
+    lang === 'zh'
+      ? '法规依据：PMK 203/2017 jo. PMK 34/2025、PMK 82/2024、PMK 131/2024。'
+      : lang === 'en'
       ? 'Basis: PMK 203/2017 jo. PMK 34/2025, PMK 82/2024, PMK 131/2024.'
       : 'Dasar: PMK 203/2017 jo. PMK 34/2025, PMK 82/2024, PMK 131/2024.',
     cardX + 64,
     footY + 38
   );
   ctx.fillText(
-    isEn
+    lang === 'zh'
+      ? '仅供参考估算 — 最终以印尼海关抵达核定为准。申报：allindonesia.imigrasi.go.id'
+      : lang === 'en'
       ? 'Estimate only — official customs assessment occurs upon arrival. Declare at allindonesia.imigrasi.go.id'
       : 'Hanya estimasi — penetapan resmi oleh Bea Cukai saat tiba. Deklarasi di allindonesia.imigrasi.go.id',
     cardX + 64,
