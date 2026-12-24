@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: auto-update-kurs
@@ -45,8 +46,10 @@ jobs:
       - name: Run full test suite to verify integrity
         run: node --test tests/calculator.test.mjs tests/hs-search.test.mjs tests/update-kurs.test.mjs
 
-      - name: Commit and push updated rules.json if changed
+      - name: Commit, push, and rebuild GitHub Pages if changed
         if: inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet data/rules.json; then
             echo "No Kurs Pajak changes to commit."
@@ -61,3 +64,6 @@ jobs:
           git add data/rules.json
           git commit -m "chore(kurs): auto-update ${KMK} (${PERIOD})"
           git push origin HEAD:main
+
+          # Pushes using GITHUB_TOKEN do not automatically trigger legacy Pages builds
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true
