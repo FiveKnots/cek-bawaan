@@ -1,0 +1,63 @@
+name: Auto-Update Kurs Pajak (Kemenkeu)
+
+on:
+  schedule:
+    # Kemenkeu publishes weekly Kurs Pajak (NDPBM) every Wednesday (effective Wed–Tue).
+    # Runs at 08:00, 12:00, 17:00 WIB on Wednesdays (UTC 01:00, 05:00, 10:00)
+    - cron: '0 1,5,10 * * 3'
+    # Safety fallback on Thursday 09:00 WIB (UTC 02:00) in case of a Wednesday holiday
+    - cron: '0 2 * * 4'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (fetch & parse without committing)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-update-kurs
+  cancel-in-progress: false
+
+jobs:
+  update-kurs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch latest Kurs Pajak from DJSEF Kemenkeu
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/update-kurs.mjs --dry-run
+          else
+            node scripts/update-kurs.mjs
+          fi
+
+      - name: Run full test suite to verify integrity
+        run: node --test tests/calculator.test.mjs tests/hs-search.test.mjs tests/update-kurs.test.mjs
+
+      - name: Commit and push updated rules.json if changed
+        if: inputs.dry_run != true
+        run: |
+          if git diff --quiet data/rules.json; then
+            echo "No Kurs Pajak changes to commit."
+            exit 0
+          fi
+
+          KMK=$(node -e "const r = require('./data/rules.json'); console.log(r.kurs.kmkNumber)")
+          PERIOD=$(node -e "const r = require('./data/rules.json'); console.log(r.kurs.validFrom + ' to ' + r.kurs.validTo)")
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rules.json
+          git commit -m "chore(kurs): auto-update ${KMK} (${PERIOD})"
+          git push origin HEAD:main

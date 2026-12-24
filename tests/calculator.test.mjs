@@ -35,13 +35,29 @@ describe('Rounding helpers (CEISA 4.0)', () => {
   });
 });
 
-describe('Currency conversion (KMK No. 61/MK/EF.2/2026)', () => {
-  it('converts USD at 18,430 per 1 USD', () => {
-    assert.equal(convertToIdr(100, 'USD', rules.kurs.currencies), 1843000);
+const fixedRules = structuredClone(rules);
+fixedRules.kurs.currencies = fixedRules.kurs.currencies.map((c) => {
+  if (c.code === 'USD') return { ...c, rateIdr: 18430 };
+  if (c.code === 'JPY') return { ...c, unit: 100, rateIdr: 11387.84 };
+  return c;
+});
+
+describe('Currency conversion & live rules.json kurs integrity', () => {
+  it('contains valid positive live exchange rates in rules.json', () => {
+    const usd = rules.kurs.currencies.find((c) => c.code === 'USD');
+    const jpy = rules.kurs.currencies.find((c) => c.code === 'JPY');
+    assert.ok(usd && usd.rateIdr > 5000 && usd.rateIdr < 50000);
+    assert.ok(jpy && jpy.unit === 100 && jpy.rateIdr > 2000);
+    assert.match(rules.kurs.validFrom, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(rules.kurs.validTo, /^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('converts JPY per 100 units (11,387.84 per 100 JPY)', () => {
-    const idr = convertToIdr(10000, 'JPY', rules.kurs.currencies);
+  it('converts USD at 18,430 per 1 USD (fixed benchmark)', () => {
+    assert.equal(convertToIdr(100, 'USD', fixedRules.kurs.currencies), 1843000);
+  });
+
+  it('converts JPY per 100 units (11,387.84 per 100 JPY benchmark)', () => {
+    const idr = convertToIdr(10000, 'JPY', fixedRules.kurs.currencies);
     assert.ok(Math.abs(idr - 1138784) < 0.01);
   });
 });
@@ -54,7 +70,7 @@ describe('Personal goods calculations (PMK 203/2017 jo. PMK 34/2025)', () => {
         tripPurpose: 'personal',
         items: [{ id: '1', name: 'Shopping', category: 'general', price: 700, currency: 'USD', qty: 1 }],
       },
-      rules
+      fixedRules
     );
 
     // Exact USD check (PRD example: excess $200, BM $20, PPN $24.20, total $44.20)
@@ -64,7 +80,7 @@ describe('Personal goods calculations (PMK 203/2017 jo. PMK 34/2025)', () => {
     assert.ok(Math.abs(res.totals.totalTaxUsdExact - 44.2) < 0.001);
     assert.equal(res.totals.pphIdr, 0);
 
-    // IDR check with KMK 61/MK/EF.2/2026 (USD = 18,430)
+    // IDR check with KMK 61/MK/EF.2/2026 fixture (USD = 18,430)
     // Taxable = 200 * 18,430 = 3,686,000
     // BM raw = 368,600 -> rounded up to 1,000 = 369,000
     // Nilai Impor = 3,686,000 + 369,000 = 4,055,000

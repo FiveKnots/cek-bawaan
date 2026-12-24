@@ -109,7 +109,7 @@ function mergeWithBundled(remote, bundled) {
 }
 
 export async function loadRulesData() {
-  const bundledRes = await fetch(CONFIG.BUNDLED_RULES_PATH);
+  const bundledRes = await fetch(CONFIG.BUNDLED_RULES_PATH, { cache: 'no-cache' });
   if (!bundledRes.ok) {
     throw new Error('Failed to load bundled rules.json');
   }

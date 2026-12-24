@@ -8,7 +8,7 @@ import {
   loadRulesData,
   saveEndpoint,
   clearCachedRules,
-} from './data-loader.js?v=20261224-6';
+} from './data-loader.js?v=20261224-7';
 import {
   formatIdr,
   formatUsd,
