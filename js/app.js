@@ -17,6 +17,15 @@ import {
   decodeStateFromQuery,
   downloadSummaryImage,
 } from './share.js';
+import {
+  MIN_QUERY_LENGTH,
+  UNMATCHED_LOG_KEY,
+  buildSearchIndex,
+  searchHsCodes,
+  findLartasForHsCode,
+  logUnmatchedKeyword,
+  getUnmatchedKeywords,
+} from './hs-search.js';
 
 const state = {
   lang: 'id',
@@ -34,6 +43,13 @@ const state = {
   cashIdrEquivalent: 0,
   lartasQuery: '',
   lartasFilter: 'all',
+  hsStatus: 'idle', // 'idle' | 'loading' | 'ready' | 'error'
+  hsIndex: null,
+  hsCandidates: [],
+  hsSelected: null,
+  hsRejectedNone: false,
+  hsLastElapsedMs: 0,
+  hsLastLoggedQuery: '',
   lastCalculation: null,
 };
 
@@ -152,12 +168,27 @@ function applyStaticCopy() {
   $('disclaimer-text').textContent = c.disclaimer.text;
   $('jump-to-rules').textContent = `${c.disclaimer.viewHistoryBtn} →`;
 
-  // Lartas
+  // Lartas & HS Code Finder
   $('lartas-title').textContent = c.lartas.title;
   $('lartas-subtitle').textContent = c.lartas.subtitle;
   $('lartas-search').placeholder = c.lartas.searchPlaceholder;
-  $('lartas-empty-text').textContent = c.lartas.noMatch;
+  $('hs-quick-label').textContent = c.lartas.trySuggestions;
+  $('hs-min-hint').textContent = c.lartas.minCharHint;
+  $('hs-loading-text').textContent = c.lartas.loadingText;
+  $('hs-error-text').textContent = c.lartas.errorText;
+  $('hs-retry-btn').textContent = c.lartas.retryBtn;
+  $('hs-options-title').textContent = c.lartas.optionsTitle;
+  $('hs-none-match-btn').textContent = c.lartas.noneMatchBtn;
+  $('hs-no-match-title').textContent = c.lartas.noMatchTitle;
+  $('hs-no-match-text').textContent = c.lartas.noMatch;
+  $('hs-logged-note').textContent = c.lartas.noneMatchLogged;
   $('insw-link').textContent = c.lartas.inswBtn;
+  $('lartas-guide-title').textContent = c.lartas.guideTitle;
+  $('lartas-guide-sub').textContent = c.lartas.guideSub;
+  $('unmatched-title').textContent = c.lartas.unmatchedTitle;
+  $('unmatched-desc').textContent = c.lartas.unmatchedDesc;
+  $('unmatched-copy-btn').textContent = c.lartas.unmatchedCopyBtn;
+  $('unmatched-clear-btn').textContent = c.lartas.unmatchedClearBtn;
 
   // Rules tab
   $('rules-compare-title').textContent = c.rulesTab.compareTitle;
@@ -620,8 +651,259 @@ function renderDisclaimerMeta() {
 }
 
 /* ==========================================================================
-   Rendering: Lartas Checker Tab (P1)
+   Rendering: Cari HS Code & Cek Lartas Tab
    ========================================================================== */
+
+async function ensureHsDataLoaded(forceRetry = false) {
+  if (state.hsStatus === 'ready' && state.hsIndex && !forceRetry) return;
+  if (state.hsStatus === 'loading') return;
+
+  state.hsStatus = 'loading';
+  renderHsSearchArea();
+
+  try {
+    const [hsRes, synRes, lartasRes] = await Promise.all([
+      fetch('./data/hs-code.json'),
+      fetch('./data/synonyms.json'),
+      fetch('./data/lartas.json'),
+    ]);
+    if (!hsRes.ok || !synRes.ok || !lartasRes.ok) {
+      throw new Error('HTTP error loading HS/Lartas dataset');
+    }
+    const [hsList, synonyms, lartasList] = await Promise.all([
+      hsRes.json(),
+      synRes.json(),
+      lartasRes.json(),
+    ]);
+    state.hsIndex = buildSearchIndex(hsList, synonyms, lartasList);
+    state.hsStatus = 'ready';
+    runHsSearch(false);
+  } catch (err) {
+    console.error('[Cek Bawaan] HS/Lartas data load failed:', err);
+    state.hsStatus = 'error';
+    renderHsSearchArea();
+  }
+}
+
+let unmatchedLogTimer = null;
+
+function runHsSearch(scheduleUnmatchedLog = true) {
+  state.hsSelected = null;
+  state.hsRejectedNone = false;
+  clearTimeout(unmatchedLogTimer);
+
+  if (state.hsStatus !== 'ready' || !state.hsIndex) {
+    renderHsSearchArea();
+    return;
+  }
+
+  const rawQuery = state.lartasQuery;
+  const t0 = performance.now();
+  const res = searchHsCodes(rawQuery, state.hsIndex);
+  state.hsLastElapsedMs = Math.max(1, Math.round(performance.now() - t0));
+
+  if (res.status === 'ok') {
+    state.hsCandidates = res.results;
+  } else {
+    state.hsCandidates = [];
+    if (
+      res.status === 'no_results' &&
+      scheduleUnmatchedLog &&
+      res.normQuery &&
+      res.normQuery !== state.hsLastLoggedQuery
+    ) {
+      const queryToLog = res.normQuery;
+      unmatchedLogTimer = setTimeout(() => {
+        if (state.lartasQuery && state.hsCandidates.length === 0) {
+          logUnmatchedKeyword(queryToLog);
+          state.hsLastLoggedQuery = queryToLog;
+          renderUnmatchedLog();
+        }
+      }, 650);
+    }
+  }
+
+  renderHsSearchArea();
+}
+
+function renderHsSearchArea() {
+  const c = getCopy();
+  const loadingBox = $('hs-loading-box');
+  const errorBox = $('hs-error-box');
+  const optionsWrap = $('hs-options-wrap');
+  const detailCard = $('hs-detail-card');
+  const noResults = $('hs-no-results');
+  const minHint = $('hs-min-hint');
+
+  loadingBox.hidden = true;
+  errorBox.hidden = true;
+  optionsWrap.hidden = true;
+  detailCard.hidden = true;
+  noResults.hidden = true;
+
+  const trimmed = state.lartasQuery.trim();
+  minHint.hidden = trimmed.length >= MIN_QUERY_LENGTH;
+
+  if (state.hsStatus === 'loading') {
+    loadingBox.hidden = false;
+    return;
+  }
+  if (state.hsStatus === 'error') {
+    errorBox.hidden = false;
+    return;
+  }
+  if (state.hsStatus !== 'ready') {
+    return;
+  }
+
+  if (trimmed.length < MIN_QUERY_LENGTH) {
+    return;
+  }
+
+  // Detail view when user selected an option
+  if (state.hsSelected) {
+    renderHsDetail(state.hsSelected);
+    detailCard.hidden = false;
+    return;
+  }
+
+  // Fallback when no results OR user clicked "Tidak ada yang sesuai"
+  if (state.hsRejectedNone || state.hsCandidates.length === 0) {
+    noResults.hidden = false;
+    return;
+  }
+
+  // Render max 5 options for user choice
+  optionsWrap.hidden = false;
+  $('hs-search-timing').textContent = `${state.hsLastElapsedMs} ms`;
+  const listEl = $('hs-options-list');
+  listEl.innerHTML = state.hsCandidates
+    .map((item, idx) => {
+      const titleLine = item.everydayName
+        ? `<span class="hs-option-everyday">${escapeHtml(item.everydayName)}</span>`
+        : `<span class="hs-option-everyday">${escapeHtml(item.entry.name.replace(/^[\s\-–—]+/, '') || item.entry.formattedCode)}</span>`;
+      return `
+        <button type="button" class="hs-option-btn" role="listitem" data-hs-idx="${idx}">
+          <div class="hs-option-top">
+            ${titleLine}
+            <span class="hs-code-pill">HS ${escapeHtml(item.entry.formattedCode)}</span>
+          </div>
+          <span class="hs-option-desc">${escapeHtml(item.entry.readableDesc)}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  listEl.querySelectorAll('[data-hs-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.hsIdx);
+      const chosen = state.hsCandidates[idx];
+      if (!chosen) return;
+      state.hsSelected = chosen;
+      renderHsSearchArea();
+    });
+  });
+}
+
+function renderHsDetail(selected) {
+  const c = getCopy();
+  const entry = selected.entry;
+  const lartasResult = findLartasForHsCode(entry.code, state.hsIndex.lartas);
+  const statusPillLabel = c.lartas.statusLabels[lartasResult.status] || lartasResult.status;
+
+  let lartasBlockHtml = '';
+
+  if (lartasResult.found && lartasResult.rule) {
+    const r = lartasResult.rule;
+    const staleHtml = lartasResult.isStale
+      ? `<div class="alert alert-warn" style="margin:0;">${escapeHtml(c.lartas.staleWarning(lartasResult.daysSinceVerified))}</div>`
+      : '';
+
+    lartasBlockHtml = `
+      <div class="hs-lartas-block is-${escapeHtml(r.status)}">
+        <div class="hs-lartas-head">
+          <strong>${escapeHtml(c.lartas.lartasStatusLabel)}</strong>
+          <span class="status-pill status-${escapeHtml(r.status)}">${escapeHtml(statusPillLabel)}</span>
+        </div>
+        ${staleHtml}
+        <dl class="hs-meta-grid">
+          <div class="hs-meta-item">
+            <dt>${escapeHtml(c.lartas.agencyLabel)}</dt>
+            <dd>${escapeHtml(r.instansi)}</dd>
+          </div>
+          <div class="hs-meta-item">
+            <dt>${escapeHtml(c.lartas.requirementLabel)}</dt>
+            <dd>${escapeHtml(r.syarat)}</dd>
+          </div>
+          <div class="hs-meta-item">
+            <dt>${escapeHtml(c.lartas.passengerExemptionLabel)}</dt>
+            <dd>${escapeHtml(r.pengecualian_penumpang)}</dd>
+          </div>
+          <div class="hs-meta-item">
+            <dt>${escapeHtml(c.lartas.legalBasisLabel)}</dt>
+            <dd>${escapeHtml(r.dasar_hukum)}</dd>
+          </div>
+          <div class="hs-meta-item">
+            <dt>${escapeHtml(c.lartas.sourceLabel)} &amp; ${escapeHtml(c.lartas.verifiedDateLabel)}</dt>
+            <dd>
+              <a href="${escapeHtml(r.sumber_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.lartas.openSourceLabel)} ↗</a>
+              · <span class="mono">${escapeHtml(r.diverifikasi_pada)}</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    `;
+  } else {
+    // STRICT PRD RULE: Never mark items without Lartas data as safe/aman/bebas lartas!
+    lartasBlockHtml = `
+      <div class="hs-lartas-block is-unknown">
+        <div class="hs-lartas-head">
+          <strong>${escapeHtml(c.lartas.unknownTitle)}</strong>
+          <span class="status-pill status-unknown">${escapeHtml(c.lartas.statusLabels.unknown)}</span>
+        </div>
+        <p class="hs-detail-desc" style="font-size:13.5px;color:var(--ink-secondary);">${escapeHtml(c.lartas.unknownDesc)}</p>
+      </div>
+    `;
+  }
+
+  const card = $('hs-detail-card');
+  card.innerHTML = `
+    <div class="hs-detail-header">
+      <div class="hs-detail-top-row">
+        <span class="hs-prelim-badge">${escapeHtml(c.lartas.prelimBadge)}</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="hs-back-btn">${escapeHtml(c.lartas.backToOptions)}</button>
+      </div>
+      <div class="hs-detail-code-row">
+        <span class="hs-detail-code">${escapeHtml(entry.formattedCode)}</span>
+        <span class="hs-detail-raw">${escapeHtml(c.lartas.hsCodeLabel)}: ${escapeHtml(entry.code)}</span>
+      </div>
+      ${selected.everydayName ? `<div style="font-size:13.5px;font-weight:700;color:var(--accent-ink);">${escapeHtml(selected.everydayName)}</div>` : ''}
+      <div>
+        <div class="hs-meta-item">
+          <dt>${escapeHtml(c.lartas.officialDescLabel)}</dt>
+          <dd class="hs-detail-desc">${escapeHtml(entry.contextId || entry.name)}</dd>
+        </div>
+        <p class="field-hint">${escapeHtml(c.lartas.btkiNote)}</p>
+      </div>
+    </div>
+
+    ${lartasBlockHtml}
+
+    <div class="hs-detail-actions">
+      <a class="btn btn-dark" href="https://intr.insw.go.id" target="_blank" rel="noopener noreferrer">
+        ${escapeHtml(c.lartas.inswBtn)}
+      </a>
+    </div>
+  `;
+
+  const backBtn = $('hs-back-btn');
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      state.hsSelected = null;
+      renderHsSearchArea();
+    });
+  }
+}
 
 function renderLartasFilters() {
   const c = getCopy();
@@ -656,36 +938,15 @@ function renderLartasFilters() {
 function renderLartasResults() {
   const c = getCopy();
   const isEn = state.lang === 'en';
-  const q = state.lartasQuery.trim().toLowerCase();
 
   const matches = state.rules.lartas.filter((item) => {
     if (state.lartasFilter !== 'all' && item.status !== state.lartasFilter) {
       return false;
     }
-    if (!q) return true;
-    const haystack = [
-      item.nameId,
-      item.nameEn,
-      item.summaryId,
-      item.summaryEn,
-      item.agency,
-      ...(item.keywords || []),
-    ]
-      .join(' ')
-      .toLowerCase();
-    return q.split(/\s+/).every((word) => haystack.includes(word));
+    return true;
   });
 
   const grid = $('lartas-results');
-  const empty = $('lartas-empty');
-
-  if (matches.length === 0) {
-    grid.innerHTML = '';
-    empty.hidden = false;
-    return;
-  }
-
-  empty.hidden = true;
   grid.innerHTML = matches
     .map((item) => {
       const name = isEn ? item.nameEn : item.nameId;
@@ -701,11 +962,37 @@ function renderLartasResults() {
           </div>
           <p class="lartas-summary">${escapeHtml(summary)}</p>
           <p class="lartas-action"><strong>${escapeHtml(c.lartas.actionLabel)}</strong> ${escapeHtml(action)}</p>
-          <div class="lartas-agency">${escapeHtml(c.lartas.agencyLabel)} ${escapeHtml(item.agency)}</div>
+          <div class="lartas-agency">${escapeHtml(c.lartas.agencyLabel)}: ${escapeHtml(item.agency)}</div>
         </article>
       `;
     })
     .join('');
+}
+
+function renderUnmatchedLog() {
+  const c = getCopy();
+  const container = $('unmatched-container');
+  const actions = $('unmatched-actions');
+  if (!container || !actions) return;
+
+  const logs = getUnmatchedKeywords();
+  if (logs.length === 0) {
+    container.innerHTML = `<p class="field-hint" style="margin:0;">${escapeHtml(c.lartas.unmatchedEmpty)}</p>`;
+    actions.hidden = true;
+    return;
+  }
+
+  actions.hidden = false;
+  container.innerHTML = `
+    <div class="unmatched-list">
+      ${logs
+        .map(
+          (item) =>
+            `<span class="unmatched-chip">${escapeHtml(item.term)} ×${escapeHtml(item.count)}</span>`
+        )
+        .join('')}
+    </div>
+  `;
 }
 
 /* ==========================================================================
@@ -820,6 +1107,12 @@ function switchTab(tabName) {
     panel.hidden = panel.id !== `panel-${tabName}`;
   });
   $('mobile-dock').style.display = tabName === 'calculator' ? '' : 'none';
+
+  if (tabName === 'lartas') {
+    ensureHsDataLoaded();
+  } else if (tabName === 'rules') {
+    renderUnmatchedLog();
+  }
 }
 
 function wireEvents() {
@@ -996,10 +1289,66 @@ function wireEvents() {
     $('result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // Lartas search
+  // HS Code & Cek Lartas search
   $('lartas-search').addEventListener('input', (e) => {
     state.lartasQuery = e.target.value;
-    renderLartasResults();
+    if (state.hsStatus === 'idle') {
+      ensureHsDataLoaded();
+    } else {
+      runHsSearch(true);
+    }
+  });
+
+  // Quick example chips
+  document.querySelectorAll('[data-hs-sample]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sample = btn.dataset.hsSample || '';
+      $('lartas-search').value = sample;
+      state.lartasQuery = sample;
+      if (state.hsStatus === 'ready') {
+        runHsSearch(true);
+      } else {
+        ensureHsDataLoaded();
+      }
+      $('lartas-search').focus();
+    });
+  });
+
+  // "Tidak ada yang sesuai" button
+  $('hs-none-match-btn').addEventListener('click', () => {
+    state.hsRejectedNone = true;
+    state.hsSelected = null;
+    logUnmatchedKeyword(state.lartasQuery);
+    renderUnmatchedLog();
+    renderHsSearchArea();
+  });
+
+  // Retry button when HS/Lartas data fails to load
+  $('hs-retry-btn').addEventListener('click', () => {
+    ensureHsDataLoaded(true);
+  });
+
+  // Unmatched keywords maintainer actions (anonymous)
+  $('unmatched-copy-btn').addEventListener('click', async () => {
+    const logs = getUnmatchedKeywords();
+    const json = JSON.stringify(logs, null, 2);
+    try {
+      await navigator.clipboard.writeText(json);
+      showToast(state.lang === 'en' ? 'Anonymous keyword log copied' : 'Log kata kunci anonim disalin');
+    } catch {
+      window.prompt('JSON', json);
+    }
+  });
+
+  $('unmatched-clear-btn').addEventListener('click', () => {
+    try {
+      localStorage.removeItem(UNMATCHED_LOG_KEY);
+    } catch {
+      // ignore
+    }
+    state.hsLastLoggedQuery = '';
+    renderUnmatchedLog();
+    showToast(state.lang === 'en' ? 'Log cleared' : 'Log dibersihkan');
   });
 
   // Google Sheets endpoint controls
@@ -1025,9 +1374,11 @@ function renderAll() {
   renderCurrencyOptions();
   renderTobaccoInputs();
   syncCategoryPresets();
+  renderHsSearchArea();
   renderLartasFilters();
   renderLartasResults();
   renderRulesTab();
+  renderUnmatchedLog();
   recalculateAndRender();
 }
 

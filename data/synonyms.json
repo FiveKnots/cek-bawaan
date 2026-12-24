@@ -1,0 +1,157 @@
+[
+  {
+    "istilah": "Obat sakit mata / obat tetes mata",
+    "kata_kunci": ["obat sakit mata", "obat tetes mata", "tetes mata", "eye drops", "eyedrops", "salep mata", "rohto", "sante", "insto", "medikamen mata"],
+    "hs_prefix": ["300490", "3004"]
+  },
+  {
+    "istilah": "Obat tetes hidung / semprot hidung",
+    "kata_kunci": ["obat tetes hidung", "semprot hidung", "nasal spray", "nasal drop", "obat pilek", "obat flu", "oxymetazoline"],
+    "hs_prefix": ["30049096", "300490", "3004"]
+  },
+  {
+    "istilah": "Obat-obatan / medikamen eceran (resep & bebas)",
+    "kata_kunci": ["obat", "obat obatan", "medikamen", "parasetamol", "paracetamol", "ibuprofen", "antibiotik", "obat demam", "obat batuk", "obat maag", "obat alergi", "panadol", "salep", "obat herbal", "medicine", "medicament", "pills", "tablet obat"],
+    "hs_prefix": ["3004", "3003"]
+  },
+  {
+    "istilah": "Obat penenang / psikotropika",
+    "kata_kunci": ["obat penenang", "obat tidur", "psikotropika", "diazepam", "xanax", "alprazolam", "valium", "fenobarbital", "sleeping pill", "psychotropic"],
+    "hs_prefix": ["30049095", "2939", "3004"]
+  },
+  {
+    "istilah": "Vitamin & suplemen makanan",
+    "kata_kunci": ["vitamin", "suplemen", "suplemen makanan", "multivitamin", "minyak ikan", "fish oil", "kolagen", "collagen", "whey protein", "probiotik", "supplement", "blackmores"],
+    "hs_prefix": ["210690", "2106", "300450"]
+  },
+  {
+    "istilah": "Skincare, kosmetik, & makeup",
+    "kata_kunci": ["skincare", "kosmetik", "makeup", "make up", "lipstik", "bedak", "serum", "sunscreen", "krim wajah", "losion", "masker wajah", "obat jerawat", "cosmetics", "lotion", "foundation"],
+    "hs_prefix": ["3304"]
+  },
+  {
+    "istilah": "Parfum & eau de toilette",
+    "kata_kunci": ["parfum", "perfume", "cologne", "eau de parfum", "eau de toilette", "minyak wangi", "fragrance", "pewangi badan"],
+    "hs_prefix": ["33030000", "3303"]
+  },
+  {
+    "istilah": "Sampo & perawatan rambut",
+    "kata_kunci": ["sampo", "shampoo", "conditioner", "hair tonic", "serum rambut", "cat rambut", "perawatan rambut"],
+    "hs_prefix": ["3305"]
+  },
+  {
+    "istilah": "Ponsel / Smartphone (HP)",
+    "kata_kunci": ["hp", "handphone", "ponsel", "smartphone", "iphone", "samsung", "pixel", "xiaomi", "telepon seluler", "cellphone", "mobile phone", "imei"],
+    "hs_prefix": ["85171300", "85171400"]
+  },
+  {
+    "istilah": "Laptop & komputer tablet",
+    "kata_kunci": ["laptop", "macbook", "notebook", "ipad", "tablet", "komputer jinjing", "komputer genggam", "chromebook"],
+    "hs_prefix": ["847130"]
+  },
+  {
+    "istilah": "Rokok / sigaret & cerutu",
+    "kata_kunci": ["rokok", "sigaret", "kretek", "cerutu", "cigar", "cigarette", "marlboro", "mevius", "tembakau"],
+    "hs_prefix": ["2402", "2403"]
+  },
+  {
+    "istilah": "Vape, pod, rokok elektrik, & e-liquid",
+    "kata_kunci": ["vape", "rokok elektrik", "e cigarette", "ecigarette", "pod", "pods", "liquid", "e liquid", "eliquid", "iqos", "terea", "heets", "nikotin", "hptl"],
+    "hs_prefix": ["2404"]
+  },
+  {
+    "istilah": "Minuman beralkohol (MMEA: whisky, wine, sake, soju, bir)",
+    "kata_kunci": ["alkohol", "miras", "minuman keras", "minuman beralkohol", "wine", "anggur", "whisky", "whiskey", "vodka", "gin", "rum", "tequila", "sake", "soju", "bir", "beer", "champagne", "mmea", "liquor", "spirits"],
+    "hs_prefix": ["2208", "2204", "2203", "2205", "2206"]
+  },
+  {
+    "istilah": "Daging, dendeng, bak kwa, & sosis (produk hewan)",
+    "kata_kunci": ["daging", "dendeng", "bak kwa", "bakkwa", "sosis", "sausage", "abon", "daging sapi", "daging babi", "daging ayam", "beef jerky", "jerky", "ham", "bacon", "meat", "pork", "beef", "wagyu"],
+    "hs_prefix": ["0210", "1601", "1602", "0201", "0202", "0203", "0207"]
+  },
+  {
+    "istilah": "Keju, susu, mentega, & produk olahan susu",
+    "kata_kunci": ["keju", "cheese", "susu", "milk", "susu formula", "susu bubuk", "mentega", "butter", "yogurt", "dairy"],
+    "hs_prefix": ["0406", "0401", "0402", "0405"]
+  },
+  {
+    "istilah": "Madu alam",
+    "kata_kunci": ["madu", "madu alam", "madu manuka", "manuka honey", "honey"],
+    "hs_prefix": ["04090000", "0409"]
+  },
+  {
+    "istilah": "Ikan, udang, & produk perikanan / seafood",
+    "kata_kunci": ["ikan", "salmon", "tuna", "udang", "kepiting", "seafood", "ikan kering", "ikan asin", "caviar", "fish", "shrimp"],
+    "hs_prefix": ["0302", "0303", "0305", "0306"]
+  },
+  {
+    "istilah": "Buah segar & kurma",
+    "kata_kunci": ["buah", "buah segar", "apel", "pir", "anggur", "stroberi", "ceri", "mangga", "kurma", "korma", "dates", "fruit", "fresh fruit"],
+    "hs_prefix": ["0808", "0804", "0806", "0810"]
+  },
+  {
+    "istilah": "Tanaman hidup, bunga, & bibit / benih",
+    "kata_kunci": ["tanaman", "tanaman hidup", "anggrek", "kaktus", "bonsai", "bibit", "benih", "biji tanaman", "bunga", "plant", "seed", "seeds", "orchid"],
+    "hs_prefix": ["0602", "1209", "0601", "0603"]
+  },
+  {
+    "istilah": "Hewan hidup / hewan peliharaan",
+    "kata_kunci": ["hewan", "binatang", "kucing", "anjing", "burung", "reptil", "hewan peliharaan", "pet", "live animal", "dog", "cat"],
+    "hs_prefix": ["0106", "0101", "0105"]
+  },
+  {
+    "istilah": "Ganja, CBD, & tanaman/ekstrak narkotika",
+    "kata_kunci": ["ganja", "marijuana", "cannabis", "cbd", "thc", "hemp", "narkoba", "narkotika", "opium", "kokain", "heroin", "gummy ganja", "minyak cbd"],
+    "hs_prefix": ["121190", "130219", "2939"]
+  },
+  {
+    "istilah": "Senjata api, airsoft gun, senapan angin, & amunisi",
+    "kata_kunci": ["senjata", "senjata api", "pistol", "revolver", "senapan", "senapan angin", "airsoft", "airsoft gun", "bb gun", "peluru", "amunisi", "gun", "firearm", "rifle", "ammunition"],
+    "hs_prefix": ["9302", "9303", "9304", "9301", "9306"]
+  },
+  {
+    "istilah": "Pedang, katana, bayonet, & senjata tajam",
+    "kata_kunci": ["pedang", "katana", "samurai", "bayonet", "tombak", "senjata tajam", "sword"],
+    "hs_prefix": ["93070000", "9307"]
+  },
+  {
+    "istilah": "Kembang api & petasan",
+    "kata_kunci": ["kembang api", "petasan", "mercon", "suar", "fireworks", "pyrotechnic"],
+    "hs_prefix": ["3604"]
+  },
+  {
+    "istilah": "Drone / pesawat tanpa awak",
+    "kata_kunci": ["drone", "dji", "pesawat tanpa awak", "uav", "quadcopter", "kendaraan udara tak berawak"],
+    "hs_prefix": ["8806"]
+  },
+  {
+    "istilah": "Uang tunai / uang kertas & cek perjalanan",
+    "kata_kunci": ["uang", "uang tunai", "uang kertas", "cash", "banknotes", "cek", "cek perjalanan", "valas", "mata uang"],
+    "hs_prefix": ["49070021", "4907"]
+  },
+  {
+    "istilah": "Tas, koper, & dompet",
+    "kata_kunci": ["tas", "koper", "dompet", "ransel", "handbag", "backpack", "luggage", "bag", "wallet"],
+    "hs_prefix": ["4202"]
+  },
+  {
+    "istilah": "Sepatu & alas kaki",
+    "kata_kunci": ["sepatu", "sneakers", "sandal", "sepatu olahraga", "sepatu kulit", "alas kaki", "shoes", "footwear"],
+    "hs_prefix": ["6403", "6404", "6402"]
+  },
+  {
+    "istilah": "Jam tangan / arloji",
+    "kata_kunci": ["jam tangan", "arloji", "watch", "wristwatch", "rolex", "seiko", "jam mewah"],
+    "hs_prefix": ["9102", "9101"]
+  },
+  {
+    "istilah": "Emas & perhiasan logam mulia",
+    "kata_kunci": ["emas", "emas batangan", "logam mulia", "perhiasan", "cincin emas", "kalung emas", "gelang emas", "gold", "jewelry", "bullion"],
+    "hs_prefix": ["7108", "7113"]
+  },
+  {
+    "istilah": "Alat kesehatan / instrumen medis",
+    "kata_kunci": ["alat kesehatan", "alkes", "tensimeter", "stetoskop", "jarum suntik", "termometer medis", "medical device"],
+    "hs_prefix": ["9018"]
+  }
+]

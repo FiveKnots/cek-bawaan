@@ -1,0 +1,382 @@
+[
+  {
+    "hs_prefix": "30049095",
+    "status": "dibatasi",
+    "instansi": "BPOM / Kementerian Kesehatan / Bea Cukai",
+    "syarat": "Mengandung zat psikotropika (mis. fenobarbital/diazepam). Pemasukan komersial wajib izin edar & SKI BPOM serta persetujuan impor psikotropika.",
+    "pengecualian_penumpang": "Penumpang hanya diperbolehkan membawa untuk keperluan pengobatan pribadi dengan membawa resep asli dokter dan/atau surat keterangan medis resmi (berbahasa Indonesia/Inggris) sesuai dosis pemakaian wajar, dan wajib melapor di Jalur Merah.",
+    "dasar_hukum": "UU No. 5 Tahun 1997 tentang Psikotropika; Peraturan BPOM No. 27 Tahun 2022 jo. Peraturan BPOM No. 28 Tahun 2023",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/285056/perka-bpom-no-28-tahun-2023",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "3004",
+    "status": "dibatasi",
+    "instansi": "BPOM (Badan Pengawas Obat dan Makanan)",
+    "syarat": "Impor obat jadi untuk diedarkan wajib memiliki Izin Edar BPOM dan Surat Keterangan Impor (SKI Border/Post Border) atau persetujuan Special Access Scheme (SAS).",
+    "pengecualian_penumpang": "Untuk barang bawaan pribadi penumpang, pemasukan obat jadi (termasuk obat tetes mata/hidung/salep/tablet) diperbolehkan tanpa SKI dalam jumlah wajar untuk konsumsi sendiri (tidak diperjualbelikan); obat keras/resep wajib disertai resep dokter atau rekomendasi rumah sakit dan mengisi formulir pernyataan bila diminta petugas.",
+    "dasar_hukum": "Peraturan BPOM No. 27 Tahun 2022 jo. Peraturan BPOM No. 28 Tahun 2023 tentang Pengawasan Pemasukan Obat dan Makanan ke Dalam Wilayah Indonesia",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/285056/perka-bpom-no-28-tahun-2023",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "3003",
+    "status": "dibatasi",
+    "instansi": "BPOM (Badan Pengawas Obat dan Makanan)",
+    "syarat": "Obat dalam bentuk belum dikemas eceran/dosis tertentu wajib persetujuan/SKI BPOM untuk pemasukan ke wilayah Indonesia.",
+    "pengecualian_penumpang": "Pemasukan sebagai barang bawaan pribadi hanya untuk keperluan pengobatan pribadi dalam jumlah wajar dan tidak untuk diperjualbelikan; bawa resep/keterangan medis resmi.",
+    "dasar_hukum": "Peraturan BPOM No. 27 Tahun 2022 jo. Peraturan BPOM No. 28 Tahun 2023",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/285056/perka-bpom-no-28-tahun-2023",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2106",
+    "status": "dibatasi",
+    "instansi": "BPOM (Badan Pengawas Obat dan Makanan)",
+    "syarat": "Suplemen kesehatan dan pangan olahan tertentu (pos 21.06) yang diimpor untuk diedarkan/komersial wajib izin edar & SKI BPOM.",
+    "pengecualian_penumpang": "Diperbolehkan sebagai barang bawaan pribadi penumpang untuk konsumsi sendiri dalam jumlah wajar (bukan jastip/jualan). Jika non-pribadi atau jumlah tidak wajar, berlaku ketentuan Lartas impor BPOM.",
+    "dasar_hukum": "Peraturan BPOM No. 27 Tahun 2022 jo. Peraturan BPOM No. 28 Tahun 2023",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/285056/perka-bpom-no-28-tahun-2023",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "3304",
+    "status": "dibatasi",
+    "instansi": "BPOM (Badan Pengawas Obat dan Makanan)",
+    "syarat": "Kosmetik/skincare yang diimpor untuk diedarkan wajib memiliki Nomor Notifikasi BPOM dan Surat Keterangan Impor (SKI).",
+    "pengecualian_penumpang": "Kosmetik untuk pemakaian pribadi penumpang dalam jumlah wajar dikecualikan dari kewajiban SKI BPOM, namun barang jastip/non-pribadi tetap terkena ketentuan Lartas impor & BPOM.",
+    "dasar_hukum": "Peraturan BPOM No. 27 Tahun 2022 jo. Peraturan BPOM No. 28 Tahun 2023; Permendag No. 16 Tahun 2025",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/285056/perka-bpom-no-28-tahun-2023",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "3303",
+    "status": "dibatasi",
+    "instansi": "BPOM (Badan Pengawas Obat dan Makanan)",
+    "syarat": "Parfum dan cairan pewangi kosmetik untuk impor komersial wajib Nomor Notifikasi dan SKI BPOM.",
+    "pengecualian_penumpang": "Untuk keperluan pribadi penumpang dalam jumlah wajar diperbolehkan tanpa SKI BPOM (perhatikan pula batas cairan bagasi kabin maskapai 100 ml per wadah).",
+    "dasar_hukum": "Peraturan BPOM No. 27 Tahun 2022 jo. Peraturan BPOM No. 28 Tahun 2023",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/285056/perka-bpom-no-28-tahun-2023",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "3305",
+    "status": "dibatasi",
+    "instansi": "BPOM (Badan Pengawas Obat dan Makanan)",
+    "syarat": "Produk perawatan rambut/kosmetik untuk impor komersial wajib Nomor Notifikasi dan SKI BPOM.",
+    "pengecualian_penumpang": "Untuk pemakaian pribadi penumpang dalam jumlah wajar dikecualikan dari SKI BPOM.",
+    "dasar_hukum": "Peraturan BPOM No. 27 Tahun 2022 jo. Peraturan BPOM No. 28 Tahun 2023",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/285056/perka-bpom-no-28-tahun-2023",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "851713",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai / Kementerian Perdagangan / Kemenkomdigi",
+    "syarat": "Smartphone dari luar negeri yang akan menggunakan jaringan seluler Indonesia wajib didaftarkan IMEI-nya. Impor komersial wajib PI/LS & sertifikasi perangkat telekomunikasi.",
+    "pengecualian_penumpang": "Penumpang dapat mendaftarkan IMEI maksimal 2 unit HKT per kedatangan (gratis biaya registrasi; tetap kena BM 10% + PPN atas kelebihan FOB USD 500 bila didaftarkan saat tiba di bandara). Pendaftaran setelah keluar bandara (maks 60 hari) tidak mendapat pembebasan USD 500.",
+    "dasar_hukum": "PER-13/BC/2021 jo. PER-7/BC/2023; Permendag No. 16 Tahun 2025; PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/imei",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "851714",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai / Kementerian Perdagangan / Kemenkomdigi",
+    "syarat": "Telepon seluler/nirkabel lainnya dari luar negeri wajib registrasi IMEI bila menggunakan kartu SIM operator Indonesia.",
+    "pengecualian_penumpang": "Kuota pendaftaran IMEI penumpang maksimal 2 unit HKT per kedatangan (khusus Kawasan Bebas: maks 2 unit per 1 kedatangan dalam 1 tahun).",
+    "dasar_hukum": "PER-13/BC/2021 jo. PER-7/BC/2023; Permendag No. 16 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/imei",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2402",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai (Cukai / BKC)",
+    "syarat": "Barang Kena Cukai (BKC) hasil tembakau (sigaret, kretek, cerutu). Pemasukan melebihi kuota pembebasan cukai penumpang tidak dapat ditebus dan langsung dimusnahkan.",
+    "pengecualian_penumpang": "Pembebasan cukai untuk penumpang dewasa usia ≥ 18 tahun: maks 200 batang sigaret ATAU 25 batang cerutu (dihitung proporsional jika campur jenis hasil tembakau lain). Nilai barang tetap dihitung terhadap batas FOB USD 500.",
+    "dasar_hukum": "PMK No. 82 Tahun 2024 jo. PMK No. 34 Tahun 2026; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2403",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai (Cukai / BKC)",
+    "syarat": "Barang Kena Cukai (BKC) tembakau iris dan hasil pengolahan tembakau lainnya (HPTL). Kelebihan kuota penumpang langsung dimusnahkan oleh Bea Cukai.",
+    "pengecualian_penumpang": "Pembebasan cukai untuk penumpang dewasa usia ≥ 18 tahun: maks 100 gram tembakau iris atau 100 gram HPTL (proporsional jika campur dengan hasil tembakau/vape lain).",
+    "dasar_hukum": "PMK No. 82 Tahun 2024 jo. PMK No. 34 Tahun 2026; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2404",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai (Cukai / BKC)",
+    "syarat": "Produk hasil tembakau/nikotin untuk dihisap tanpa pembakaran termasuk rokok elektrik padat (sticks/kapsul) dan cair (e-liquid/pod). Kelebihan kuota penumpang langsung dimusnahkan.",
+    "pengecualian_penumpang": "Penumpang dewasa usia ≥ 18 tahun: maks 140 batang atau 40 kapsul rokok elektrik padat, 30 ml cair sistem terbuka, atau 12 ml cair sistem tertutup/pod (proporsional bila membawa lebih dari 1 jenis hasil tembakau).",
+    "dasar_hukum": "PMK No. 82 Tahun 2024 jo. PMK No. 34 Tahun 2026; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2203",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai (Cukai / BKC)",
+    "syarat": "Minuman Mengandung Etil Alkohol (MMEA — bir). Kelebihan di atas batas pembebasan penumpang langsung dimusnahkan oleh Bea Cukai.",
+    "pengecualian_penumpang": "Pembebasan cukai untuk penumpang dewasa usia ≥ 21 tahun maksimal total 1 liter MMEA per kedatangan (gabungan seluruh jenis minuman beralkohol). Nilai tetap masuk hitungan FOB USD 500.",
+    "dasar_hukum": "PMK No. 82 Tahun 2024 jo. PMK No. 34 Tahun 2026; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2204",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai (Cukai / BKC)",
+    "syarat": "Minuman Mengandung Etil Alkohol (MMEA — wine/anggur fermentasi). Kelebihan di atas batas penumpang langsung dimusnahkan.",
+    "pengecualian_penumpang": "Penumpang dewasa usia ≥ 21 tahun: maks total 1 liter MMEA per orang per kedatangan. Nilai tetap dihitung dalam batas FOB USD 500.",
+    "dasar_hukum": "PMK No. 82 Tahun 2024 jo. PMK No. 34 Tahun 2026; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2205",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai (Cukai / BKC)",
+    "syarat": "Minuman Mengandung Etil Alkohol (MMEA — vermouth & wine beraroma). Kelebihan kuota penumpang langsung dimusnahkan.",
+    "pengecualian_penumpang": "Penumpang dewasa usia ≥ 21 tahun: maks total 1 liter MMEA per orang per kedatangan.",
+    "dasar_hukum": "PMK No. 82 Tahun 2024 jo. PMK No. 34 Tahun 2026; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2206",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai (Cukai / BKC)",
+    "syarat": "Minuman Mengandung Etil Alkohol (MMEA — sake, cider, perry, minuman fermentasi lainnya). Kelebihan kuota penumpang langsung dimusnahkan.",
+    "pengecualian_penumpang": "Penumpang dewasa usia ≥ 21 tahun: maks total 1 liter MMEA per orang per kedatangan.",
+    "dasar_hukum": "PMK No. 82 Tahun 2024 jo. PMK No. 34 Tahun 2026; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2208",
+    "status": "dibatasi",
+    "instansi": "Ditjen Bea dan Cukai (Cukai / BKC)",
+    "syarat": "Minuman Mengandung Etil Alkohol (MMEA — whisky, vodka, gin, rum, soju, spirit lainnya). Kelebihan di atas batas penumpang langsung dimusnahkan.",
+    "pengecualian_penumpang": "Penumpang dewasa usia ≥ 21 tahun: maks total 1 liter MMEA per orang per kedatangan (termasuk belanja Duty Free). Jika nilai > USD 500, kelebihan nilai tetap kena BM & PPN.",
+    "dasar_hukum": "PMK No. 82 Tahun 2024 jo. PMK No. 34 Tahun 2026; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "02",
+    "status": "dibatasi",
+    "instansi": "Badan Karantina Indonesia (Barantin)",
+    "syarat": "Daging segar, dingin, beku, diasinkan, dikeringkan, atau diasapi merupakan komoditas wajib periksa Karantina Hewan dan wajib dilengkapi Sertifikat Kesehatan Hewan (Health Certificate) dari negara asal; dapat ditolak/dimusnahkan bila berasal dari negara terjangkit wabah (PMK/ASF/AI).",
+    "pengecualian_penumpang": "Tidak ada pembebasan dari kewajiban lapor Karantina. Penumpang wajib melaporkan pada deklarasi All Indonesia dan menyerahkan ke petugas Barantin saat tiba.",
+    "dasar_hukum": "UU No. 21 Tahun 2019; PP No. 29 Tahun 2023; Peraturan Barantin No. 1 Tahun 2024; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/350714/peraturan-baratin-no-5-tahun-2024",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "1601",
+    "status": "dibatasi",
+    "instansi": "Badan Karantina Indonesia (Barantin) / BPOM",
+    "syarat": "Sosis dan olahan daging merupakan media pembawa hama penyakit hewan yang wajib periksa Karantina dan memerlukan sertifikat sanitasi/kesehatan dari negara asal.",
+    "pengecualian_penumpang": "Wajib lapor Karantina di All Indonesia; produk daging olahan tanpa sertifikat resmi atau dari negara berisiko penyakit hewan (ASF/PMK) berisiko ditahan atau dimusnahkan petugas.",
+    "dasar_hukum": "UU No. 21 Tahun 2019; PP No. 29 Tahun 2023; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/350714/peraturan-baratin-no-5-tahun-2024",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "1602",
+    "status": "dibatasi",
+    "instansi": "Badan Karantina Indonesia (Barantin) / BPOM",
+    "syarat": "Daging yang diolah atau diawetkan (termasuk dendeng, bak kwa, kornet) wajib dilaporkan dan diperiksa Karantina Hewan serta memerlukan sertifikat kesehatan produk hewan.",
+    "pengecualian_penumpang": "Wajib deklarasi Karantina di All Indonesia. Produk daging tanpa sertifikat kesehatan negara asal sangat sering ditahan/dimusnahkan di bandara.",
+    "dasar_hukum": "UU No. 21 Tahun 2019; PP No. 29 Tahun 2023; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/350714/peraturan-baratin-no-5-tahun-2024",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "04",
+    "status": "dibatasi",
+    "instansi": "Badan Karantina Indonesia (Barantin) / BPOM",
+    "syarat": "Produk asal hewan seperti susu, keju, mentega, telur, dan madu alam merupakan komoditas wajib periksa Karantina Hewan.",
+    "pengecualian_penumpang": "Wajib dilaporkan di kolom Karantina pada All Indonesia. Produk kemasan pabrik tersegel untuk konsumsi pribadi umumnya dinilai risikonya oleh petugas Barantin di terminal kedatangan.",
+    "dasar_hukum": "UU No. 21 Tahun 2019; PP No. 29 Tahun 2023; Peraturan Barantin No. 1 Tahun 2024; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/350714/peraturan-baratin-no-5-tahun-2024",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "03",
+    "status": "dibatasi",
+    "instansi": "Badan Karantina Indonesia (Barantin)",
+    "syarat": "Ikan hidup/segar/beku/kering, krustasea, dan produk perikanan wajib periksa Karantina Ikan dan dilengkapi sertifikat kesehatan ikan dari negara asal.",
+    "pengecualian_penumpang": "Wajib dilaporkan kepada petugas Karantina pada saat kedatangan melalui All Indonesia.",
+    "dasar_hukum": "UU No. 21 Tahun 2019; PP No. 29 Tahun 2023; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/350714/peraturan-baratin-no-5-tahun-2024",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "01",
+    "status": "dibatasi",
+    "instansi": "Badan Karantina Indonesia (Barantin) / Kementerian Kehutanan (CITES)",
+    "syarat": "Pemasukan hewan hidup wajib Sertifikat Kesehatan Hewan, persetujuan pemasukan, pemeriksaan Karantina, serta izin CITES apabila termasuk satwa dilindungi.",
+    "pengecualian_penumpang": "Tidak dapat dibawa masuk tanpa prosedur karantina dan dokumen resmi sebelumnya; wajib melapor ke Barantin.",
+    "dasar_hukum": "UU No. 21 Tahun 2019; PP No. 29 Tahun 2023; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/350714/peraturan-baratin-no-5-tahun-2024",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "06",
+    "status": "dibatasi",
+    "instansi": "Badan Karantina Indonesia (Barantin)",
+    "syarat": "Tanaman hidup, umbi, stek, dan bunga potong wajib Phytosanitary Certificate dari negara asal serta pemeriksaan Karantina Tumbuhan (dan izin CITES bila spesies dilindungi seperti anggrek tertentu).",
+    "pengecualian_penumpang": "Wajib dilaporkan di deklarasi Karantina (All Indonesia). Tanpa Phytosanitary Certificate, tanaman hidup berisiko ditahan/dimusnahkan.",
+    "dasar_hukum": "UU No. 21 Tahun 2019; PP No. 29 Tahun 2023; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/350714/peraturan-baratin-no-5-tahun-2024",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "08",
+    "status": "dibatasi",
+    "instansi": "Badan Karantina Indonesia (Barantin)",
+    "syarat": "Buah-buahan segar dan kacang/buah tertentu wajib periksa Karantina Tumbuhan serta Phytosanitary Certificate (untuk buah segar).",
+    "pengecualian_penumpang": "Wajib lapor di bagian Karantina All Indonesia. Buah kering/olahan kemasan pabrik (seperti kurma kemasan) umumnya lebih mudah lulus pemeriksaan dibanding buah segar tanpa sertifikat.",
+    "dasar_hukum": "UU No. 21 Tahun 2019; PP No. 29 Tahun 2023; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/350714/peraturan-baratin-no-5-tahun-2024",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "1209",
+    "status": "dibatasi",
+    "instansi": "Badan Karantina Indonesia (Barantin) / Kementerian Pertanian",
+    "syarat": "Biji, buah, dan spora untuk disemai (benih/bibit) wajib izin pemasukan benih dari Kementerian Pertanian, Phytosanitary Certificate, dan tindakan Karantina Tumbuhan.",
+    "pengecualian_penumpang": "Tidak dikecualikan bagi penumpang — wajib lapor Karantina dan melampirkan izin/sertifikat resmi.",
+    "dasar_hukum": "UU No. 21 Tahun 2019; PP No. 29 Tahun 2023; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/350714/peraturan-baratin-no-5-tahun-2024",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "9301",
+    "status": "dilarang",
+    "instansi": "Kepolisian RI (Polri) / Kementerian Pertahanan",
+    "syarat": "Senjata militer dilarang diimpor oleh perorangan dan hanya diperbolehkan untuk instansi pertahanan/keamanan berizin resmi.",
+    "pengecualian_penumpang": "Tidak ada pengecualian bagi penumpang umum.",
+    "dasar_hukum": "UU Darurat No. 12 Tahun 1951; Perpol No. 1 Tahun 2022",
+    "sumber_url": "https://peraturan.bpk.go.id/Download/219841/Perpol%20No.%201%20Tahun%202022%20tentang%20Senpi.pdf",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "9302",
+    "status": "dilarang",
+    "instansi": "Kepolisian RI (Polri)",
+    "syarat": "Revolver dan pistol dilarang dibawa masuk tanpa izin impor dan kepemilikan resmi dari Kapolri (Baintelkam Polri).",
+    "pengecualian_penumpang": "Tidak ada pengecualian bagi penumpang umum tanpa izin resmi Polri.",
+    "dasar_hukum": "UU Darurat No. 12 Tahun 1951; Perpol No. 1 Tahun 2022",
+    "sumber_url": "https://peraturan.bpk.go.id/Download/219841/Perpol%20No.%201%20Tahun%202022%20tentang%20Senpi.pdf",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "9303",
+    "status": "dilarang",
+    "instansi": "Kepolisian RI (Polri)",
+    "syarat": "Senjata api lainnya (termasuk senapan olahraga/berburu) dilarang masuk tanpa rekomendasi & izin resmi dari Polri.",
+    "pengecualian_penumpang": "Atlet/pemilik izin resmi wajib mengurus izin impor sementara Polri sebelum kedatangan dan melapor di Jalur Merah.",
+    "dasar_hukum": "UU Darurat No. 12 Tahun 1951; Perpol No. 1 Tahun 2022",
+    "sumber_url": "https://peraturan.bpk.go.id/Download/219841/Perpol%20No.%201%20Tahun%202022%20tentang%20Senpi.pdf",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "9304",
+    "status": "dibatasi",
+    "instansi": "Kepolisian RI (Polri)",
+    "syarat": "Senapan/pistol angin, gas, per (termasuk airsoft gun & airgun) serta tongkat polisi dibatasi ketat dan memerlukan izin impor dari Polri.",
+    "pengecualian_penumpang": "Tidak diperbolehkan sebagai barang bawaan penumpang umum tanpa izin resmi Polri.",
+    "dasar_hukum": "Perpol No. 1 Tahun 2022 tentang Perizinan, Pengawasan dan Pengendalian Senjata Api dan Peralatan Keamanan",
+    "sumber_url": "https://peraturan.bpk.go.id/Download/219841/Perpol%20No.%201%20Tahun%202022%20tentang%20Senpi.pdf",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "9306",
+    "status": "dilarang",
+    "instansi": "Kepolisian RI (Polri) / Kementerian Pertahanan",
+    "syarat": "Amunisi, peluru, bom, granat, dan proyektil dilarang dibawa masuk tanpa izin resmi Polri/Kemhan.",
+    "pengecualian_penumpang": "Tidak ada pengecualian bagi penumpang umum.",
+    "dasar_hukum": "UU Darurat No. 12 Tahun 1951; Perpol No. 1 Tahun 2022",
+    "sumber_url": "https://peraturan.bpk.go.id/Download/219841/Perpol%20No.%201%20Tahun%202022%20tentang%20Senpi.pdf",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "9307",
+    "status": "dibatasi",
+    "instansi": "Kepolisian RI (Polri) / Ditjen Bea dan Cukai",
+    "syarat": "Pedang, katana, bayonet, tombak, dan senjata tajam sejenis diawasi ketat sebagai senjata tajam/berbahaya.",
+    "pengecualian_penumpang": "Wajib dideklarasikan di Jalur Merah (All Indonesia) dan diperiksa kelengkapan izin/rekomendasi terkait bila diminta petugas.",
+    "dasar_hukum": "UU Darurat No. 12 Tahun 1951; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "3604",
+    "status": "dilarang",
+    "instansi": "Kepolisian RI (Polri) / Ditjen Bea dan Cukai",
+    "syarat": "Kembang api, petasan, suar, dan barang piroteknik tergolong bahan peledak/berbahaya yang memerlukan izin khusus Polri dan dilarang di penerbangan penumpang.",
+    "pengecualian_penumpang": "Tidak diperbolehkan sebagai barang bawaan penumpang.",
+    "dasar_hukum": "PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025; Ketentuan Bahan Peledak Polri",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "2939",
+    "status": "dilarang",
+    "instansi": "BNN / Polri / BPOM / Kementerian Kesehatan",
+    "syarat": "Kelompok alkaloid (termasuk turunan opium, morfin, kokain, efedrin, dan prekursor narkotika/psikotropika tertentu) dilarang atau dibatasi sangat ketat berdasarkan UU Narkotika & Psikotropika.",
+    "pengecualian_penumpang": "Narkotika golongan I dilarang mutlak. Obat mengandung zat tertentu untuk keperluan medis wajib resep asli, surat dokter resmi, dan deklarasi Jalur Merah.",
+    "dasar_hukum": "UU No. 35 Tahun 2009 tentang Narkotika; UU No. 5 Tahun 1997 tentang Psikotropika",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "121190",
+    "status": "dibatasi",
+    "instansi": "BNN / Barantin / BPOM",
+    "syarat": "Tanaman dan bagiannya untuk farmasi/herbal (termasuk kategori yang mencakup tanaman ganja/cannabis yang dilarang keras di Indonesia serta herbal wajib Karantina Tumbuhan).",
+    "pengecualian_penumpang": "Ganja/cannabis/hemp/CBD dilarang mutlak (UU Narkotika). Tanaman herbal lainnya wajib periksa Karantina Tumbuhan (Barantin).",
+    "dasar_hukum": "UU No. 35 Tahun 2009 tentang Narkotika; UU No. 21 Tahun 2019; Peraturan Barantin No. 5 Tahun 2024",
+    "sumber_url": "https://www.beacukai.go.id/barang-penumpang",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "4907",
+    "status": "dibatasi",
+    "instansi": "Bank Indonesia / PPATK / Ditjen Bea dan Cukai",
+    "syarat": "Pembawaan uang tunai (Rupiah atau valuta asing) dan/atau instrumen pembayaran lain (cek, bilyet giro, cek perjalanan) bernilai Rp 100.000.000 atau lebih wajib dilaporkan ke Bea Cukai; uang tunai Rupiah ≥ Rp 100 juta juga wajib izin Bank Indonesia.",
+    "pengecualian_penumpang": "Di bawah Rp 100 juta tidak wajib lapor khusus. Di atas/sama dengan Rp 100 juta wajib lapor di All Indonesia & Jalur Merah (tidak kena pajak, namun lalai melapor didenda 10% maks Rp 300 juta).",
+    "dasar_hukum": "PP No. 99 Tahun 2016 tentang Pembawaan Uang Tunai dan/atau Instrumen Pembayaran Lain",
+    "sumber_url": "https://setkab.go.id/bawa-uangcek-rp100-juta-masukkeluar-pelabuhanbandara-wajib-lapor-bea-dan-cukai/",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "8806",
+    "status": "dibatasi",
+    "instansi": "Kemenkomdigi (DJID/SDPPI) / Kementerian Perdagangan",
+    "syarat": "Kendaraan udara tak berawak (drone) yang menggunakan spektrum frekuensi radio dapat terkena ketentuan sertifikasi alat/perangkat telekomunikasi serta kebijakan impor bila diimpor komersial.",
+    "pengecualian_penumpang": "Drone pribadi milik wisatawan untuk pemakaian sementara dapat dideklarasikan sebagai impor sementara (atau dicatat BC 3.4 saat berangkat dari Indonesia). Pastikan mematuhi aturan penerbangan lokal.",
+    "dasar_hukum": "Permendag No. 16 Tahun 2025; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/323106/permendag-no-16-tahun-2025",
+    "diverifikasi_pada": "2026-12-24"
+  },
+  {
+    "hs_prefix": "9018",
+    "status": "dibatasi",
+    "instansi": "Kementerian Kesehatan",
+    "syarat": "Instrumen dan peralatan medis/alat kesehatan untuk impor komersial wajib memiliki Izin Edar Alat Kesehatan dari Kementerian Kesehatan.",
+    "pengecualian_penumpang": "Alat kesehatan pribadi yang digunakan sendiri oleh penumpang (mis. alat bantu medis/pemantau pribadi) diperbolehkan dalam jumlah wajar dengan surat keterangan medis bila diperlukan.",
+    "dasar_hukum": "Permendag No. 16 Tahun 2025; PMK No. 203/PMK.04/2017 jo. PMK No. 34 Tahun 2025",
+    "sumber_url": "https://peraturan.bpk.go.id/Details/323106/permendag-no-16-tahun-2025",
+    "diverifikasi_pada": "2026-12-24"
+  }
+]

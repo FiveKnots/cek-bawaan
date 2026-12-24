@@ -279,29 +279,80 @@
       </div>
     </section>
 
-    <!-- TAB 2: LARTAS CHECKER -->
+    <!-- TAB 2: CARI HS CODE & CEK LARTAS -->
     <section id="panel-lartas" class="tab-panel" role="tabpanel" aria-labelledby="tab-lartas" hidden>
-      <div class="card" style="margin-bottom:16px;">
-        <div class="section-head">
-          <h2 class="section-title" id="lartas-title">Pengecek Barang Dilarang & Dibatasi (Lartas)</h2>
-          <p class="section-sub" id="lartas-subtitle"></p>
-        </div>
-
-        <div class="search-bar-wrap">
-          <div class="search-input-wrap">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <label class="sr-only" for="lartas-search">Cari barang</label>
-            <input type="search" id="lartas-search" class="input search-input" placeholder="Ketik nama barang (mis. keju, obat, vape, uang, iphone)...">
+      <div class="stack">
+        <!-- Primary Card: Cari HS Code & Cek Lartas -->
+        <section class="card" aria-labelledby="lartas-title">
+          <div class="section-head">
+            <h2 class="section-title" id="lartas-title">Cari HS Code &amp; Cek Lartas</h2>
+            <p class="section-sub" id="lartas-subtitle"></p>
           </div>
-          <div class="filter-row" id="lartas-filters" role="group" aria-label="Filter status Lartas"></div>
-        </div>
 
-        <div class="lartas-grid" id="lartas-results"></div>
+          <div class="search-bar-wrap">
+            <div class="search-input-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <label class="sr-only" for="lartas-search">Cari nama barang atau kode HS</label>
+              <input type="search" id="lartas-search" class="input search-input" autocomplete="off" placeholder="Ketik nama barang (min. 3 huruf, mis. obat sakit mata)...">
+            </div>
+            <div class="hs-quick-row" id="hs-quick-examples">
+              <span class="hs-quick-label" id="hs-quick-label">Contoh cepat:</span>
+              <button type="button" class="preset-btn" data-hs-sample="obat sakit mata">obat sakit mata</button>
+              <button type="button" class="preset-btn" data-hs-sample="dendeng">dendeng</button>
+              <button type="button" class="preset-btn" data-hs-sample="parfum">parfum</button>
+              <button type="button" class="preset-btn" data-hs-sample="vape">vape</button>
+              <button type="button" class="preset-btn" data-hs-sample="jam tangan">jam tangan</button>
+            </div>
+            <p class="field-hint" id="hs-min-hint" style="margin-top:0;"></p>
+          </div>
 
-        <div class="empty-box" id="lartas-empty" hidden>
-          <span id="lartas-empty-text"></span>
-          <a class="btn btn-outline btn-sm" id="insw-link" href="https://www.insw.go.id/intr" target="_blank" rel="noopener noreferrer">INSW</a>
-        </div>
+          <!-- Loading state -->
+          <div class="hs-state-box" id="hs-loading-box" hidden>
+            <span id="hs-loading-text">Memuat data BTKI 2022 &amp; catatan Lartas...</span>
+          </div>
+
+          <!-- Error state + Retry button -->
+          <div class="hs-state-box is-error" id="hs-error-box" hidden>
+            <span id="hs-error-text">Gagal memuat data HS Code / Lartas.</span>
+            <button type="button" class="btn btn-dark btn-sm" id="hs-retry-btn">Coba Lagi</button>
+          </div>
+
+          <!-- Step 4: Max 5 candidate HS options -->
+          <div class="hs-options-wrap" id="hs-options-wrap" hidden>
+            <p class="hs-options-title" id="hs-options-title"></p>
+            <div class="hs-options-list" id="hs-options-list" role="list"></div>
+            <div class="hs-none-wrap">
+              <button type="button" class="btn btn-outline btn-sm" id="hs-none-match-btn">Tidak ada yang sesuai</button>
+              <span class="field-hint" id="hs-search-timing" style="margin:0;"></span>
+            </div>
+          </div>
+
+          <!-- Step 5-6: Selected HS Code & Lartas Detail -->
+          <div class="hs-detail-card" id="hs-detail-card" hidden aria-live="polite"></div>
+
+          <!-- No Results / None Match Fallback -->
+          <div class="hs-state-box" id="hs-no-results" hidden>
+            <strong id="hs-no-match-title"></strong>
+            <span id="hs-no-match-text"></span>
+            <span class="field-hint" id="hs-logged-note" style="margin:0;"></span>
+            <a class="btn btn-dark btn-sm" id="insw-link" href="https://intr.insw.go.id" target="_blank" rel="noopener noreferrer">Cek Resmi di INTR INSW</a>
+          </div>
+        </section>
+
+        <!-- Secondary Card: Quick Passenger Reference Guide -->
+        <details class="card details-card" id="lartas-guide-details" open>
+          <summary class="details-summary">
+            <div>
+              <h2 class="section-title" id="lartas-guide-title">Panduan Ringkas Barang Umum Penumpang</h2>
+              <p class="section-sub" id="lartas-guide-sub"></p>
+            </div>
+            <svg class="details-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="details-body">
+            <div class="filter-row" id="lartas-filters" role="group" aria-label="Filter status Lartas"></div>
+            <div class="lartas-grid" id="lartas-results"></div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -384,6 +435,18 @@
             <button type="button" class="btn btn-outline" id="sheets-reset-btn">Gunakan Data Bawaan</button>
           </div>
           <p class="field-hint" id="sheets-status-note" style="margin-top:8px;"></p>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="unmatched-title">Log Kata Kunci Tanpa Hasil (Anonim)</h2>
+            <p class="section-sub" id="unmatched-desc"></p>
+          </div>
+          <div id="unmatched-container"></div>
+          <div class="sheets-row" id="unmatched-actions" hidden>
+            <button type="button" class="btn btn-outline btn-sm" id="unmatched-copy-btn">Salin JSON Sinonim</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="unmatched-clear-btn">Bersihkan Log</button>
+          </div>
         </section>
       </div>
     </section>
