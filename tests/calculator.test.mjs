@@ -39,6 +39,7 @@ const fixedRules = structuredClone(rules);
 fixedRules.kurs.currencies = fixedRules.kurs.currencies.map((c) => {
   if (c.code === 'USD') return { ...c, rateIdr: 18430 };
   if (c.code === 'JPY') return { ...c, unit: 100, rateIdr: 11387.84 };
+  if (c.code === 'CNY') return { ...c, unit: 1, rateIdr: 2746.63 };
   return c;
 });
 
@@ -80,18 +81,42 @@ describe('Personal goods calculations (PMK 203/2017 jo. PMK 34/2025)', () => {
     assert.ok(Math.abs(res.totals.totalTaxUsdExact - 44.2) < 0.001);
     assert.equal(res.totals.pphIdr, 0);
 
-    // IDR check with KMK 61/MK/EF.2/2026 fixture (USD = 18,430)
+    // IDR check with KMK 61/MK/EF.2/2026 fixture (USD = 18,430) & CEISA Rp 1.000 ceil rounding
     // Taxable = 200 * 18,430 = 3,686,000
     // BM raw = 368,600 -> rounded up to 1,000 = 369,000
     // Nilai Impor = 3,686,000 + 369,000 = 4,055,000
-    // PPN = floor(4,055,000 * 11/12 * 12%) = floor(446,050) = 446,050
-    // Total = 369,000 + 446,050 = 815,050
+    // PPN raw = 4,055,000 * 11/12 * 12% = 446,050 -> rounded up to 1,000 = 447,000
+    // Total = 369,000 + 447,000 = 816,000
     assert.equal(res.totals.taxableValueIdr, 3686000);
     assert.equal(res.totals.bmIdr, 369000);
     assert.equal(res.totals.nilaiImporIdr, 4055000);
-    assert.equal(res.totals.ppnIdr, 446050);
-    assert.equal(res.totals.totalTaxIdr, 815050);
+    assert.equal(res.totals.ppnIdr, 447000);
+    assert.equal(res.totals.totalTaxIdr, 816000);
     assert.equal(res.flags.requiresRedChannel, true);
+  });
+
+  it('matches real DJBC CEISA printout: Hand Strapping Machine CNY 1,430 (BM 10%, PPN 11%, PPh 10%)', () => {
+    const res = calculateDuties(
+      {
+        passengerType: 'general',
+        tripPurpose: 'non_personal',
+        hasNpwp: false,
+        items: [{ id: '1', name: 'HAND STRAPPING MACHINE', category: 'general', price: 1430, currency: 'CNY', qty: 1 }],
+      },
+      fixedRules
+    );
+
+    // CIF = CNY 1,430 * 2,746.63 = IDR 3,927,680.90
+    // BM  = ceil(392,768.09 / 1000) * 1000 = 393,000
+    // NI  = 3,927,680.90 + 393,000 = 4,320,680.90
+    // PPN = ceil(4,320,680.90 * 11% / 1000) * 1000 = ceil(475,274.899) = 476,000
+    // PPh = ceil(4,320,680.90 * 10% / 1000) * 1000 = ceil(432,068.09) = 433,000
+    // Total = 393,000 + 476,000 + 433,000 = 1,302,000
+    assert.ok(Math.abs(res.totals.totalFobIdr - 3927680.9) < 0.01);
+    assert.equal(res.totals.bmIdr, 393000);
+    assert.equal(res.totals.ppnIdr, 476000);
+    assert.equal(res.totals.pphIdr, 433000);
+    assert.equal(res.totals.totalTaxIdr, 1302000);
   });
 
   it('is duty-free for general personal goods <= USD 500', () => {

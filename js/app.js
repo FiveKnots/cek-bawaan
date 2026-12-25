@@ -2,8 +2,8 @@
  * Cek Bawaan — Main Interactive Application Controller
  */
 
-import { calculateDuties } from './calculator.js?v=20261224-6';
-import { COPY } from './i18n.js?v=20261224-6';
+import { calculateDuties } from './calculator.js?v=20261225-1';
+import { COPY } from './i18n.js?v=20261225-1';
 import {
   loadRulesData,
   saveEndpoint,

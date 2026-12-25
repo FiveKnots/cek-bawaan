@@ -238,7 +238,7 @@ export function calculateDuties(input, rules) {
   const personalPpnRawIdr =
     personalNilaiImporNonLuxuryIdr * ppnFactorNonLux * tPersonal.ppnStatutoryRate +
     personalNilaiImporLuxuryIdr * tPersonal.ppnEffectiveLuxury;
-  const personalPpnIdr = roundDownToRupiah(personalPpnRawIdr);
+  const personalPpnIdr = roundUpToThousand(personalPpnRawIdr);
   const personalPphIdr = 0; // Dikecualikan per PMK 34/2025
 
   // --- 2. NON-PERSONAL GOODS (JASTIP / COMMERCIAL — NO EXEMPTION) ---
@@ -261,12 +261,12 @@ export function calculateDuties(input, rules) {
   const nonPersonalPpnRawIdr =
     nonPersonalNilaiImporNonLuxuryIdr * npPpnFactorNonLux * tNonPersonal.ppnStatutoryRate +
     nonPersonalNilaiImporLuxuryIdr * tNonPersonal.ppnEffectiveLuxury;
-  const nonPersonalPpnIdr = roundDownToRupiah(nonPersonalPpnRawIdr);
+  const nonPersonalPpnIdr = roundUpToThousand(nonPersonalPpnRawIdr);
 
   const pphRateApplied = hasNpwp ? tNonPersonal.pphRateWithNpwp : tNonPersonal.pphRateWithoutNpwp;
-  const nonPersonalPphDppIdr = roundDownToThousand(nonPersonalNilaiImporTotalIdr);
+  const nonPersonalPphDppIdr = nonPersonalNilaiImporTotalIdr;
   const nonPersonalPphRawIdr = nonPersonalPphDppIdr * pphRateApplied;
-  const nonPersonalPphIdr = roundDownToRupiah(nonPersonalPphRawIdr);
+  const nonPersonalPphIdr = roundUpToThousand(nonPersonalPphRawIdr);
 
   // --- 3. AGGREGATE TOTALS ---
   const taxableValueIdr = personalTaxableTotalIdr + nonPersonalTotalIdr;
